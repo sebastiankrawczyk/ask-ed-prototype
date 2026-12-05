@@ -45,6 +45,26 @@ header{height:46px;flex:none;background:var(--purple);color:#fff;display:flex;al
 .hsep{width:1px;background:rgba(255,255,255,.22);margin:9px 4px}
 .hicon.ask{width:auto;padding:0 13px;display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600}
 .hicon.ask kbd{font:600 10px var(--font);background:rgba(255,255,255,.16);border-radius:3px;padding:1px 4px}
+.hicon.me .bd{position:absolute;top:8px;right:6px;min-width:14px;height:14px;border-radius:7px;background:#e5484d;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;padding:0 3px;line-height:1}
+.hicon.me.on{background:var(--purple-dark)}
+.act-dim{position:fixed;inset:46px 0 0 0;background:rgba(0,0,0,.25);z-index:40}
+.actp{position:fixed;top:46px;right:0;bottom:0;width:320px;max-width:100vw;background:#fff;border-left:1px solid var(--line);box-shadow:-6px 0 24px rgba(60,30,110,.14);z-index:41;display:flex;flex-direction:column;font-size:12px}
+.actp[hidden],.act-dim[hidden]{display:none}
+.actp .ah{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:13.5px}
+.actp .ah .sp{flex:1}
+.actp .ah .ib{width:26px;height:26px;border-radius:5px;display:grid;place-items:center;color:#666}
+.actp .ah .ib:hover{background:#f1f1f1}
+.actp .as{flex:1;overflow:auto;padding:4px 14px 16px}
+.actp h4{font-size:10px;font-weight:700;color:#777;letter-spacing:.3px;margin:14px 0 4px;text-transform:uppercase}
+.actp .ai{position:relative;display:block;width:100%;text-align:left;padding:7px 4px 7px 14px;border-bottom:1px solid #eee;border-radius:4px}
+.actp .ai:hover{background:#faf8fd}
+.actp .ai .a{font-size:12.5px;color:#222;font-weight:600;line-height:1.35}
+.actp .ai .b{font-size:11px;color:#888;margin-top:2px;line-height:1.4}
+.actp .ai .q{font-size:11.5px;color:#555;margin-top:3px;line-height:1.4;border-left:2px solid #e3dcef;padding-left:7px}
+.actp .ai .ud{position:absolute;left:3px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.actp .none{font-size:11.5px;color:#999;padding:6px 0}
+.you{background:#eef6e3;color:#4a7a10;font-size:7.5px;font-weight:700;padding:0 3px;border-radius:2px;letter-spacing:.3px;margin-left:2px}
+.cmt.actflash>.cb{animation:flash 1.6s ease 2;border-radius:5px}
 .avatar-me{width:28px;height:28px;border-radius:50%;background:#7ed321;color:#fff;font-size:15px;display:grid;place-items:center;margin:0 14px 0 8px;align-self:center}
 
 /* ---------- layout ---------- */
@@ -125,7 +145,7 @@ header{height:46px;flex:none;background:var(--purple);color:#fff;display:flex;al
 .hlp{border-radius:3px;transition:background .6s}
 .hlp.hl{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
 .citedby{display:none;font-size:9.5px;font-weight:700;color:var(--purple-text);letter-spacing:.3px;margin-bottom:3px}
-.hlp.hl .citedby,.hl>.citedby{display:block}
+.hlp.hl>.citedby{display:block}
 .sortrow{display:flex;justify-content:flex-end;font-size:10.5px;color:#666;margin:14px 0 6px}
 .addc{border:1px solid var(--line);border-radius:3px;padding:7px 10px;color:#888;font-size:12px;display:flex;gap:8px;align-items:center;margin-bottom:16px}
 .cmt{display:flex;gap:10px;margin:0 0 16px}
@@ -178,6 +198,7 @@ header{height:46px;flex:none;background:var(--purple);color:#fff;display:flex;al
 .rec .x{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec .m{font-size:10px;color:#999}
 .ib{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;color:#666}
+.chat-h .ib{flex:none}
 .ib:hover{background:#f1f1f1;color:#222}
 .scope{flex:none;display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line2);font-size:10.5px;color:#666;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;background:#fafafa;font-size:10.5px;color:#444}
@@ -258,7 +279,7 @@ header{height:46px;flex:none;background:var(--purple);color:#fff;display:flex;al
 .badge.ok{background:var(--green-bg);color:#1f7a44}
 .badge.no{background:#fff4e0;color:#9a5b00}
 .badge.post{background:#f2f2f2;color:#666}
-.badge.course{background:#eef5ff;color:#1f4f99}
+.badge.crs{background:#eef5ff;color:#1f4f99}
 .badge.none{background:#fdecec;color:#b42318}
 .src .ext{margin-left:auto;color:var(--blue-text);font-weight:600;display:flex;gap:3px;align-items:center}
 .method{font-size:10.5px;color:#888;line-height:1.5;margin:2px 0 8px;display:flex;gap:6px}
@@ -348,7 +369,7 @@ header{height:46px;flex:none;background:var(--purple);color:#fff;display:flex;al
 .stag.staff{background:var(--green-bg);color:#1f7a44}
 .stag.student{background:#fff4e0;color:#9a5b00}
 .stag.none{background:#fdecec;color:#b42318}
-.stag.course{background:#eef5ff;color:#1f4f99}
+.stag.crs{background:#eef5ff;color:#1f4f99}
 .stag.post{background:#f2f2f2;color:#666}
 .cl-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
 .cl-act button{border:1px solid var(--purple-line);border-radius:5px;padding:4px 10px;font-size:11.5px;font-weight:600;color:var(--purple-text);background:#fff}
@@ -371,7 +392,9 @@ header{height:46px;flex:none;background:var(--purple);color:#fff;display:flex;al
 /* ---- council improvements ---- */
 .filterbar{position:relative;justify-content:space-between}
 #filterBtn{color:var(--blue-text);display:flex;align-items:center;gap:4px;margin-left:auto;font-size:10.5px}
-.fpill{background:var(--sel);border-radius:9px;padding:0 7px;color:#1a4fb0;font-weight:600;font-size:10px}
+.fpill{background:var(--sel);border-radius:9px;padding:0 7px;color:#1a4fb0;font-weight:600;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex:none}
+#fActive{display:flex;gap:4px;min-width:0;overflow:hidden}
+#fActive .fpill{flex:0 1 auto}
 .fmenu{position:absolute;right:8px;top:24px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:8;display:flex;flex-direction:column;min-width:150px;padding:4px}
 .fmenu[hidden]{display:none}
 .fmenu button{text-align:left;padding:5px 9px;font-size:12px;color:#333;border-radius:4px}
@@ -436,20 +459,102 @@ button.likecol{cursor:pointer}
 .tfoot #reset{margin-left:auto}
 .ask-off .chat,.ask-off .resizer,.ask-off .rail,.ask-off #askToggle,.ask-off #askBridge{display:none!important}
 .course,.avatar-me,.online,.sortrow,.addc,.ca span,.actions span,.att,.editor{cursor:pointer}
+.byname{cursor:pointer}.byname:hover{text-decoration:underline;color:var(--blue-text)}
+/* ---- survey round (pass 1): reliability labels, typo line, "Ask Ed about this" context, screenshot mock ---- */
+.badge.stf,.stag.stf{background:#f1ecf8;color:#5b2fa0}
+.stag.ok{background:var(--green-bg);color:#1f7a44}
+.citedby .stag{margin-left:2px;vertical-align:1px;letter-spacing:.2px}
+.relbox{margin:2px 0 8px}
+.relq{font-size:11px;color:var(--blue-text);font-weight:600}
+.relq:hover{text-decoration:underline}
+.relx{margin-top:6px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:#fcfcfd;font-size:11.5px;line-height:1.45}
+.relx[hidden]{display:none}
+.relx>div{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+.relx>div .stag{min-width:62px;text-align:center}
+.relx .relf{display:block;color:#888;font-size:10.5px;border-top:1px solid var(--line2);margin-top:4px;padding-top:4px}
+.interp.typo{line-height:1.6}
+.fixw{background:#e3f4e8;color:#1f7a44;font-weight:700;border-radius:2px;padding:0 2px}
+.interp .was{display:block;color:#999;font-size:10.5px}
+.steps s,.interp s{color:#b42318}
+.askthis{display:inline-flex;align-items:center;gap:4px;color:var(--purple-text);font-weight:600;font-size:10.5px;border:1px solid var(--purple-line);background:#fff;border-radius:10px;padding:0 8px;line-height:1.7}
+.askthis:hover{background:var(--purple-soft)}
+.ask-off .askthis{display:none!important}
+.shot{margin:6px 0 4px;max-width:330px;cursor:zoom-in}
+.shot.zoom{max-width:560px;cursor:zoom-out}
+.sh-img{border:1px solid #cfcfcf;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.14);font:10px/1.45 Lato,Helvetica,Arial,sans-serif;color:#2d3b45;filter:saturate(.85) contrast(.95)}
+.shot.zoom .sh-img{font-size:15px}
+.sh-bar{display:flex;align-items:center;gap:.35em;background:#e9e9ec;padding:.4em .7em;font-size:.85em;color:#777;border-bottom:1px solid #d6d6d6}
+.sh-bar i{width:.75em;height:.75em;border-radius:50%;background:#ff5f57}.sh-bar i+i{background:#febc2e}.sh-bar i+i+i{background:#28c840}
+.sh-bar span{margin-left:.8em;background:#fff;border-radius:3px;padding:0 .8em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-body{display:flex}
+.sh-nav{width:2.9em;background:#2d3b45;display:flex;flex-direction:column;align-items:center;gap:.7em;padding:.7em 0;flex:none}
+.sh-nav b{color:#fff;background:#e72429;width:1.8em;height:1.8em;border-radius:50%;font-size:1em;display:grid;place-items:center}
+.sh-nav i{width:1.2em;height:1.2em;border-radius:3px;background:#5b6b77}
+.sh-main{flex:1;min-width:0;padding:.8em 1.1em 1em}
+.sh-crumb{font-size:.85em;color:#0770a3;margin-bottom:.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-h{font-size:1.4em;font-weight:700;margin-bottom:.4em}
+.sh-meta{display:flex;flex-wrap:wrap;gap:.3em 1.2em;font-size:.92em;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;padding:.4em 0;margin-bottom:.7em}
+.sh-main p{margin:0 0 .5em}
+.sh-faint{color:#8b969e}
+.shot figcaption{font-size:10px;color:#888;margin-top:3px}
+.thumb{display:inline-flex;flex-direction:column;gap:2px;width:19px;height:23px;border:1px solid #cfcfcf;border-left:4px solid #2d3b45;border-radius:2px;background:#fff;padding:3px 2px;vertical-align:middle;margin-right:6px;box-shadow:0 1px 2px rgba(0,0,0,.12);flex:none}
+.thumb i{display:block;height:2px;background:#b9c2c8;border-radius:1px}.thumb i:first-child{background:#2d3b45;height:3px}
+.ctx{margin:0 0 7px}
+.ctx[hidden]{display:none}
+.ctx.flash .ctx-chip{animation:suggflash 1.2s ease 2}
+.ctx-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--purple-line);background:var(--purple-soft);border-radius:6px;padding:3px 4px 3px 7px;font-size:11.5px;color:#3e1f6e}
+.ctx-chip .cl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:600}
+.ctx-x{width:20px;height:20px;border-radius:4px;color:#6b5a8a;font-size:15px;line-height:1;flex:none}
+.ctx-x:hover{background:#e3d8f3}
+.ctx-q{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-size:10.5px;color:#888}
+.ctx-q button{border:1px solid var(--purple-line);background:#fff;color:var(--purple-text);border-radius:12px;padding:2px 10px;font-size:11px}
+.ctx-q button:hover{background:var(--purple-soft)}
+.ctx-q button.flash{animation:suggflash 1.2s ease 1}
+.msg-u.has-ctx{flex-direction:column;align-items:flex-end;gap:4px}
+.uctx{display:inline-flex;align-items:center;font-size:10.5px;color:#5b4a7a;border:1px solid var(--purple-line);border-radius:5px;padding:2px 7px;background:#fff;max-width:85%;text-align:left}
+.uctx:hover{background:var(--purple-soft)}
+.ocr{border:1px solid var(--line);border-left:3px solid #b9c2c8;border-radius:6px;background:#fafafa;padding:6px 9px;margin:0 0 10px;font-size:12px}
+.ocr .oh{font-size:9.5px;font-weight:700;letter-spacing:.4px;color:#777;margin-bottom:2px}
+.ocr p{margin:0;font-style:italic;color:#444}
+.cmp{width:100%;border-collapse:collapse;font-size:11.5px;margin:0 0 10px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
+.cmp th{background:#f7f7f9;font-size:10.5px;color:#666;font-weight:600}
+.cmp .bad{background:#fdecec;color:#b42318}
+.cmp .good{background:#e7f6ec;color:#1f5f38}
+.person{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:0 0 10px;background:#fcfaff}
+.person .pn{font-weight:700;font-size:12.5px}
+.person .pr{font-size:11px;color:#666}
+.prow{display:block;width:100%;text-align:left;padding:6px 9px;border:1px solid var(--line);border-radius:6px;margin-bottom:5px;background:#fff;font-size:12px}
+.prow:hover{border-color:#c9b8e6;background:#fcfaff}
+.prow .a{display:flex;gap:7px;align-items:center}
+.prow .k{font-size:9px;font-weight:700;color:#888;letter-spacing:.3px;flex:none}
+.prow .x{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#222}
+.prow .m{font-size:10px;color:#999;flex:none}
+.prow .b{font-size:11.5px;color:#555;margin-top:2px;line-height:1.45}
+.prow .ai{font-size:9px;font-weight:700;color:var(--purple-text);letter-spacing:.3px;margin-right:4px}
+.prow.active{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple-soft)}
+.prow.visited .x::before{content:"✓ ";color:#1f9d55;font-weight:700}
+.doc .sub .badge{margin-right:6px}
 @media (max-width:1180px){.list{width:240px}.side{width:150px}:root{--chat-w:380px}}
 @media (max-width:980px){.side{display:none}}
 @media (max-width:1100px){.app:not(.chat-off) .side{display:none}}
-body.tasks-float .list-scroll{padding-bottom:230px}
+body.tasks-float .list-scroll{padding-bottom:300px}
 .tasks.float{position:fixed;left:10px;bottom:30px;width:236px;z-index:25;margin:0;box-shadow:0 6px 24px rgba(60,30,110,.18)}
 @media (max-width:760px){
   .list{display:none} .htitle,.inst{display:none}
-  .app.chat-off:not(.has-thread) .list{display:flex;flex:1;width:auto}
+  .app.chat-off:not(.has-thread) .list{display:flex;flex:1;width:auto;min-width:0}
   .app.chat-off:not(.has-thread) .pane{display:none}
   .pane-back{display:inline-flex!important}
   .app:not(.chat-off) .pane{display:none}
   .chat{width:100%!important}.resizer{display:none}
   .hicon.ask kbd{display:none} .hicon.ask{font-size:0;gap:0}
+  /* phones / small windows: the task card docks as a full-width strip above the footer (in the page flow), so it never covers the composer or other controls */
+  .tasks.float{position:static;width:auto;margin:1px 0 0;border-radius:0;border-width:1px 0 0;box-shadow:0 -2px 8px rgba(80,40,140,.08);max-height:45vh;overflow:auto;flex:none}
+  body.tasks-float .list-scroll{padding-bottom:16px}
 }
+@media (max-width:420px){.hicon{width:40px}.avatar-me{margin:0 8px 0 4px}
+  /* phones: keep the close × a 32px tap target; the crumb and BETA tag give way instead */
+  .chat-h{gap:5px;padding:0 4px 0 10px}.chat-h .beta{display:none}.chat-h #closeChat{width:32px;height:32px}.chat-h .back{margin-right:0}.chat-h .nq{padding:4px 7px}}
 </style>
 </head>
 <body>
@@ -469,9 +574,12 @@ body.tasks-float .list-scroll{padding-bottom:230px}
       <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M10 2l1.8 4.7L16.5 8.5l-4.7 1.8L10 15l-1.8-4.7L3.5 8.5l4.7-1.8zM18 12l1 2.6 2.6 1-2.6 1L18 19l-1-2.4-2.6-1 2.6-1z"/></svg>
       Ask Ed <kbd>⌘I</kbd>
     </button>
+    <button class="hicon me" id="actBtn" title="Your activity" aria-label="Your activity" aria-expanded="false" aria-controls="actPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
   </div>
-  <div class="avatar-me">S</div>
+  <div class="avatar-me" title="Sam Smith (you)">S</div>
 </header>
+<div class="act-dim" id="actDim" hidden></div>
+<aside class="actp" id="actPanel" aria-label="Your activity" hidden></aside>
 
 <div class="app" id="app">
   <aside class="side">
@@ -485,12 +593,14 @@ body.tasks-float .list-scroll{padding-bottom:230px}
       <div id="cats"></div>
     </div>
 <div class="tasks" id="tasks">
-      <button class="tasks-h" id="tasksToggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>YOUR TASKS<span class="sp"></span><span class="ct" id="taskCt">0/3</span></button>
+      <button class="tasks-h" id="tasksToggle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>YOUR TASKS<span class="sp"></span><span class="ct" id="taskCt">0/5</span></button>
       <div class="thint">Test tasks: they tick off by themselves.</div>
       <ol id="taskList">
         <li data-t="missed"><span class="bx">✓</span>You were away all weekend. Find out what you missed.</li>
-        <li data-t="quiz"><span class="bx">✓</span>You have a question about Quiz 4. Get an answer.</li>
-        <li data-t="source"><span class="bx">✓</span>Find the source of that answer.</li>
+        <li data-t="materials"><span class="bx">✓</span>Find study material for Quiz 4 and check whether staff approved it.</li>
+        <li data-t="instructor"><span class="bx">✓</span>See what the instructor, John Smith, has posted.</li>
+        <li data-t="screenshot"><span class="bx">✓</span>A classmate shared a screenshot of the assignment prompt. Check if it's real.</li>
+        <li data-t="activity"><span class="bx">✓</span>Find the replies to your own comments.</li>
       </ol>
       <div class="tres" id="taskRes" hidden><b id="taskResTxt"></b><button id="copyRes">Copy result</button><span>Paste it into the survey.</span></div>
       <div class="tfoot"><button id="hideTasks">Minimise</button><button id="finishTasks">Finish</button><button id="reset">Reset prototype</button></div>
@@ -527,6 +637,7 @@ body.tasks-float .list-scroll{padding-bottom:230px}
     <div class="chat-scroll" id="chatScroll"></div>
     <div class="composer">
       <div class="dup" id="dup" hidden></div>
+      <div class="ctx" id="ctx" hidden aria-label="Attached context"></div>
       <div class="cbox">
         <textarea id="ci" readonly placeholder="Here you would type your own question. In this prototype, pick one under Try asking." aria-label="Typing is off in this prototype. Pick a question under Try asking."></textarea>
         <div class="crow">
@@ -544,7 +655,6 @@ body.tasks-float .list-scroll{padding-bottom:230px}
     <span class="vt" data-rail="open">ASK ED</span>
     <hr>
     <button class="rb" data-rail="missed" title="What you missed" aria-label="What you missed"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="bd" id="railBadge">5</span></button>
-    <button class="rb" data-rail="cluster" title="Related questions" aria-label="Related questions"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.3l3.6 3.2M17.5 7.3l-3.6 3.2M6.5 16.7l3.6-3.2M17.5 16.7l-3.6-3.2"/></svg></button>
     <button class="rb" data-rail="new" title="New chat" aria-label="New chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
   </aside>
 </div>
@@ -584,6 +694,7 @@ const THREADS = [
  {id:2801, grp:"pinmore", cat:"Quiz", type:"post", age:"6d", when:"6 days ago", com:41, unres:6, likes:12, views:860},
  {id:2790, grp:"pinmore", cat:"Team Project", type:"post", age:"7d", when:"7 days ago", com:12, likes:1, views:530},
  {id:2702, grp:"pinmore", cat:"Announcements", type:"ann", age:"Nov 2", when:"Nov 2", likes:22, views:2410},
+ {id:2852, grp:"week", cat:"Team Project", type:"q", age:"3h", when:"3 hours ago", likes:0, views:38},
  {id:2826, grp:"week", cat:"Class Discussion", type:"q", age:"2d", when:"2 days ago", likes:0, views:47},
  {id:2830, grp:"week", cat:"Class Discussion", type:"q", age:"3d", when:"3 days ago", likes:2, views:96},
  {id:2851, grp:"week", cat:"Participant Recruitment", type:"post", age:"4h", when:"4 hours ago", likes:0, views:22},
@@ -595,8 +706,11 @@ const THREADS = [
  {id:2840, grp:"week", cat:"Social", type:"post", age:"1d", when:"Yesterday", likes:6, views:70},
  {id:2843, grp:"week", cat:"Class Discussion", type:"q", age:"1d", when:"Yesterday", likes:0, views:144},
  {id:2842, grp:"week", cat:"Team Project", type:"q", age:"2d", when:"2 days ago", likes:0, views:83, answered:true},
+ {id:2839, grp:"week", cat:"Announcements", type:"ann", age:"2d", when:"2 days ago", likes:11, views:388},
+ {id:2833, grp:"week", cat:"Class Discussion", type:"q", age:"3d", when:"3 days ago", likes:1, views:57},
  {id:2812, grp:"last", cat:"Lectures", type:"post", age:"Nov 12", when:"Nov 12", likes:15, views:402, approved:true},
  {id:2805, grp:"last", cat:"Class Discussion", type:"post", age:"Nov 11", when:"Nov 11", likes:3, views:150},
+ {id:2807, grp:"last", cat:"Social", type:"post", age:"Nov 11", when:"Nov 11", likes:2, views:64},
  {id:2799, grp:"last", cat:"Quiz", type:"q", age:"Nov 10", when:"Nov 10", likes:1, views:211},
  {id:2795, grp:"last", cat:"Team Project", type:"q", age:"Nov 9", when:"Nov 9", likes:1, views:98, answered:true},
  {id:2783, grp:"last", cat:"Lectures", type:"q", age:"Nov 6", when:"Nov 6", likes:4, views:265, answered:true},
@@ -862,11 +976,14 @@ const CONTENT = [
 "id": 2836,
 "title": "Sample peer-review comments: what useful feedback looks like",
 "author": {
-"name": "Marcus Smith",
+"name": "John Smith",
 "staff": true
 },
 "body": [
-"<p>Hi all! Several of you asked what good peer feedback looks like, so we put together a short set of anonymized sample comments. They show the difference between vague feedback (\"looks good\") and specific, actionable feedback that points to a concrete part of the work and suggests a next step.</p>",
+{
+"pid": "pr1",
+"html": "Hi all! Several of you asked what good peer feedback looks like, so we put together a short set of anonymized sample comments. They show the difference between vague feedback (\"looks good\") and specific, actionable feedback that points to a concrete part of the work and suggests a next step."
+},
 "<p>Please read through the samples before you write your next peer review. They are examples of tone and level of detail only, not a rubric, and they won't replace the grading criteria posted on Canvas. Questions are welcome below. 🙂</p>",
 {
 "attachments": [
@@ -952,6 +1069,22 @@ const CONTENT = [
 "age": "6h",
 "html": "<p><b>Team Pebble:</b> a 5-minute survey on how people organize digital photos on their phones. Any phone users welcome. Happy to return the favor, so just drop your link below ours. Link: [survey link]</p>",
 "replies": []
+},
+{
+"name": "Sam Smith", "you": true,
+"staff": false,
+"endorsed": false,
+"age": "1d",
+"html": "<p><b>Team Beacon:</b> a 5-minute survey on how classmates pick a study group. Anyone taking an online course is welcome. I'll fill in yours in return. Link: [survey link]</p>",
+"replies": [
+{
+"name": "Yuki Smith", "new": true,
+"staff": false,
+"endorsed": false,
+"age": "4h",
+"html": "<p>Done! Small thing: question 4 has \"Often\" twice in the answer scale, so you may want to fix it before more people answer.</p>"
+}
+]
 }
 ]
 },
@@ -997,16 +1130,19 @@ const CONTENT = [
 "id": 2702,
 "title": "Course calendar and date changes",
 "author": {
-"name": "Helen Smith",
+"name": "John Smith",
 "staff": true
 },
 "body": [
-"<p>The official deadlines for every assignment, quiz, and project milestone live on the <b>Canvas course schedule</b>. That page is always the source of truth.</p>",
+{
+"pid": "cal1",
+"html": "The official deadlines for every assignment, quiz, and project milestone live on the <b>Canvas course schedule</b>. That page is always the source of truth."
+},
 "<p>When something changes during the term, we'll log it in the comments of this thread so there's one place to check. Please subscribe to this thread to get notified.</p>"
 ],
 "comments": [
 {
-"name": "Helen Smith",
+"name": "John Smith",
 "staff": true,
 "endorsed": false,
 "age": "Nov 2",
@@ -1262,11 +1398,11 @@ const CONTENT = [
 "html": "<p>Is there an announcement when the quiz opens, or do we just watch Canvas?</p>",
 "replies": [
 {
-"name": "Marcus Smith",
+"name": "John Smith",
 "staff": true,
 "endorsed": false,
 "age": "1d",
-"html": "<p>The Quiz 4 page has those details, and it is kept up to date.</p>"
+"html": "<p class=\"hlp\" id=\"pp-jq4\"><span class=\"citedby\">✦ CITED BY ASK ED</span>Yes. I'll post an announcement here on Monday morning when the window opens, and Canvas will email everyone too. The exact open and close times are on the Quiz 4 page.</p>"
 }
 ]
 }
@@ -1338,6 +1474,22 @@ const CONTENT = [
 "age": "Nov 10",
 "html": "<p>Good question. Match the prototype to what you are trying to learn in the evaluation. If you are testing the flow and the main tasks, a rough, quickly editable prototype is fine, and extra polish can even distract participants from the core issues. Add detail only where your evaluation questions need it, and be ready to explain your choice in the report.</p>",
 "replies": []
+},
+{
+"name": "Sam Smith", "you": true,
+"staff": false,
+"endorsed": false,
+"age": "Nov 10",
+"html": "<p>Follow-up: is a clickable Figma prototype enough, or do you expect working code for the evaluation?</p>",
+"replies": [
+{
+"name": "Marcus Smith", "new": true,
+"staff": true,
+"endorsed": false,
+"age": "6h",
+"html": "<p>Figma is fine. What matters is that participants can try the tasks you are evaluating. Nobody grades the code.</p>"
+}
+]
 }
 ]
 },
@@ -1585,6 +1737,22 @@ const CONTENT = [
 "age": "10h",
 "html": "<p>Agreed. Also, if something happens, ask early rather than after the deadline. Teaching staff tend to be reasonable when you communicate in advance.</p>",
 "replies": []
+},
+{
+"name": "Sam Smith", "you": true,
+"staff": false,
+"endorsed": false,
+"age": "9h",
+"html": "<p>Does the window for a regrade request start when grades come out, or when the written feedback is posted?</p>",
+"replies": [
+{
+"name": "Freya Smith",
+"staff": false,
+"endorsed": false,
+"age": "8h",
+"html": "<p>From when grades are released, as far as I know. The syllabus has the exact wording, so check there before you count on it.</p>"
+}
+]
 }
 ]
 },
@@ -1796,29 +1964,136 @@ const CONTENT = [
 "replies": []
 }
 ]
+},
+{
+"id": 2839,
+"title": "Final team report: instructions are on Canvas",
+"author": {
+"name": "John Smith",
+"staff": true
+},
+"body": [
+{
+"pid": "jr1",
+"html": "The instructions and rubric for the <b>final team report</b> are now on Canvas. The short version: one PDF per team, <b>at most 12 pages</b> in the course template (references and appendices don't count), due <b>Sunday, December 13 at 11:59 pm AoE</b>."
+},
+"<p>Please work from the <a href=\"#\" data-open2=\"d:teamreport:tr1\" data-via=\"thread-link\">Final Report assignment page</a>. It is the only version we update, so if something you saw elsewhere disagrees with it, the Canvas page wins.</p>"
+],
+"comments": [
+{
+"name": "Rafael Smith",
+"staff": false,
+"endorsed": false,
+"age": "1d",
+"html": "<p>Thanks! Just to be sure: do the references count toward the 12 pages?</p>",
+"replies": [
+{
+"name": "John Smith",
+"staff": true,
+"endorsed": false,
+"age": "20h",
+"html": "<p class=\"hlp\" id=\"pp-jr2\"><span class=\"citedby\">✦ CITED BY ASK ED</span>No. References and appendices are both outside the 12 pages. Keep the main argument in the body, since graders don't have to read appendices.</p>"
+}
+]
+}
+]
+},
+{
+"id": 2852,
+"title": "Final team report: how long, and when is it due?",
+"author": {
+"name": "Lena Smith",
+"staff": false
+},
+"body": [
+"<p>I'm on my phone and can't get the Canvas assignment page to load. Does anyone know the page limit for the final team report and the exact due date? Our team is planning the last two weeks tonight.</p>"
+],
+"comments": [
+{
+"name": "Rufus Smith",
+"staff": false,
+"endorsed": false,
+"age": "2h",
+"shot": "prompt",
+"html": "<p>I took a screenshot of the prompt last week, here you go. 20 pages including appendices, due Thursday the 10th.</p>"
+},
+{
+"name": "Dana Smith",
+"staff": false,
+"endorsed": false,
+"age": "1h",
+"html": "<p>Oh nice, 20 pages is way more room than we planned for. Thanks Rufus, sharing this with my team.</p>"
+}
+]
+},
+{
+"id": 2833,
+"title": "Recording remote test sessions: Zoom or something else?",
+"author": {
+"name": "Sam Smith", "you": true,
+"staff": false
+},
+"body": [
+"<p>We will run our evaluation sessions over video. Is Zoom's built-in recording good enough, or do people use a tool that also captures where participants click?</p>"
+],
+"comments": [
+{
+"name": "Owen Smith",
+"staff": false,
+"endorsed": false,
+"age": "3d",
+"html": "<p>Zoom recording plus asking participants to share their screen worked well for us. Get consent for the recording before you press record.</p>",
+"replies": []
+}
+]
+},
+{
+"id": 2807,
+"title": "Anyone in UTC+1 want to swap report drafts?",
+"author": {
+"name": "Sam Smith", "you": true,
+"staff": false
+},
+"body": [
+"<p>Most of my team is in the US, so I review drafts while they sleep. If you're in Central Europe too and want a second pair of eyes on your sections, reply here and we can swap on weekends.</p>"
+],
+"comments": [
+{
+"name": "Klara Smith",
+"staff": false,
+"endorsed": false,
+"age": "Nov 12",
+"html": "<p>I'm in UTC+1 as well. Happy to swap on Saturdays!</p>",
+"replies": []
+}
+]
 }
 ];
 (function mergeContent(){
   const C = {}; CONTENT.forEach(c => C[c.id] = c);
   const att = a => `<p>${a.map(n=>`<span class="att">${/\.apkg$/.test(n)?"🗂":"📄"} ${esc(n)}</span>`).join("")}</p>`;
-  const cm = c => ({by:{name:c.name, staff:!!c.staff}, age:c.age, endorsed:!!c.endorsed, text:c.html, kids:(c.replies&&c.replies.length)?c.replies.map(cm):null});
+  const cm = c => ({by:{name:c.name, staff:!!c.staff, you:!!c.you}, isNew:!!c.new, age:c.age, endorsed:!!c.endorsed, text:c.html, shot:c.shot||null, kids:(c.replies&&c.replies.length)?c.replies.map(cm):null});
   const count = cs => cs.reduce((n,c)=>n+1+(c.kids?c.kids.length:0),0);
   THREADS.forEach(t => {
     const c = C[t.id]; if(!c) return;
-    t.title = c.title; t.by = {name:c.author.name, staff:!!c.author.staff};
+    t.title = c.title; t.by = {name:c.author.name, staff:!!c.author.staff, you:!!c.author.you};
     t.body = c.body.map(b => typeof b==="string" ? b : b.pid ? p(b.pid, b.html) : b.attachments ? att(b.attachments) : "").join("");
     t.comments = c.comments.map(cm);
     t.com = Math.max(t.com||0, count(t.comments));
   });
 })();
 const byId = {}; THREADS.forEach(t => byId[t.id] = t);
+/* Every reply gets an id ("2852-1") and a citable passage id: its own hlp passage if it has one, else "c2852-1" (the whole reply). CMT looks them up for "Ask Ed about this". */
+const CMT = {};
+THREADS.forEach(t => { let n = 0; (t.comments||[]).forEach(c => [c, ...(c.kids||[])].forEach(k => {
+  k.cid = t.id+"-"+(++n); const m = k.text.match(/id="pp-([\w-]+)"/); k.pid = m ? m[1] : "c"+k.cid; CMT[k.cid] = {t, c:k}; })); });
 
 const DOCS = {
- syllabus: {crumb:"Canvas › CS6750 › Syllabus", title:"Syllabus: Quizzes", sub:"Course page · updated Aug 17",
+ syllabus: {crumb:"Canvas › CS6750 › Syllabus", title:"Syllabus: Quizzes", sub:"Updated Aug 17",
   html:`${p("syl1",`<b>Quizzes.</b> There are several short quizzes across the semester. Each quiz covers <b>only the required readings</b> listed on its quiz page; optional readings are never quizzed.`)}
    ${p("syl2",`Quizzes are taken on Canvas, are <b>open-notes</b>, timed, and allow <b>one attempt</b>. Collaboration during a quiz is not allowed.`)}
    <p>Quiz windows open on Monday and close the following Sunday at 11:59 pm Anywhere on Earth (AoE).</p>`},
- quiz4: {crumb:"Canvas › CS6750 › Quizzes › Quiz 4", title:"Quiz 4: Description & Readings", sub:"Course page · updated Nov 14 by Helen Smith",
+ quiz4: {crumb:"Canvas › CS6750 › Quizzes › Quiz 4", title:"Quiz 4: Description & Readings", sub:"Updated Nov 14 by Helen Smith",
   html:`${p("q4a",`<b>Window:</b> opens Monday, November 30; closes Sunday, December 6 at 11:59 pm AoE.`)}
    ${p("q4b",`<b>Format:</b> 10 multiple-choice questions, 30 minutes, one attempt, open notes.`)}
    <h3>Required readings (these are the only ones quizzed)</h3>
@@ -1827,7 +2102,11 @@ const DOCS = {
    <tr><td>3.8</td><td>Conclusion to Research Methods</td><td>Required reading 3.8 (linked in Lessons)</td></tr>
    <tr><td>4.1</td><td>Applications: Technology</td><td>Required reading 4.1 (linked in Lessons)</td></tr></table>
    ${p("q4c",`Optional readings and the lecture videos' "Exploring HCI" segments are <b>not</b> part of Quiz 4.`)}`},
- schedule: {crumb:"Canvas › CS6750 › Course Schedule", title:"Course Schedule: Weeks 14–15", sub:"Course page · updated Nov 2 by Helen Smith",
+ teamreport: {crumb:"Canvas › CS6750 › Assignments › Team Project: Final Report", title:"Team Project: Final Report", sub:"Updated Nov 19 by John Smith",
+  html:`${p("tr1",`<b>Due:</b> Sunday, December 13 at 11:59 pm AoE. Submit one PDF per team on Canvas.`)}
+   ${p("tr2",`<b>Length:</b> at most <b>12 pages</b> in the course template. References and appendices don't count toward the limit; graders don't have to read appendices.`)}
+   <h3>What to include</h3><p>Your needfinding results, design alternatives, prototype and evaluation, and a short reflection on what you would do next. The rubric (150 points) is attached on Canvas.</p>`},
+ schedule: {crumb:"Canvas › CS6750 › Course Schedule", title:"Course Schedule: Weeks 14–15", sub:"Updated Nov 2 by John Smith",
   html:`${p("sch1",`<b>Week 14 (Nov 30 – Dec 6):</b> Quiz 4 window. Team project work continues.`)}<p><b>Week 15 (Dec 7 – Dec 13):</b> Team project final push; no quiz.</p>`}
 };
 
@@ -1857,7 +2136,8 @@ const ICON = {
   book:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/></svg>`,
   cluster:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.3l3.6 3.2M17.5 7.3l-3.6 3.2M6.5 16.7l3.6-3.2M17.5 16.7l-3.6-3.2"/></svg>`,
   clock:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
-  doc:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>`
+  doc:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>`,
+  person:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`
 };
 let toastT;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
@@ -1866,8 +2146,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* ===================== STATE ===================== */
 const state = { cat:null, q:"", showMore:false, open:null, read:new Set(), seen:new Set(), seenDocs:new Set(), asked:new Set(), busy:false, tasks:new Set(), view:"home", history:[], cur:null, gen:0,
   filter:null, ret:null, retDraft:null, paneRef:null, star:new Set(), watch:new Set(), liked:new Set(), linked:false, notified:false, daily:false,
-  marked:[], draft:null, fast:false, nudged:false, pseq:null, lastKey:null, dupIdx:-1, pid:"" };
-/* URL flags for evaluation sessions: ?study=1 hides suggested questions, ?panel=closed starts collapsed, ?ask=off = plain-Ed baseline */
+  marked:[], draft:null, fast:false, nudged:false, pseq:null, lastKey:null, dupIdx:-1, pid:"",
+  ctx:null, namesShown:false, shotShown:false, shotThreadSeen:false, openVia:null, actRead:new Set(), author:null, srcAns:null, viaMissed:false };
+/* URL flags for evaluation sessions: ?study=1 study-session mode (suggestions stay visible; only the no-match fallback shows a tip instead of chips), ?panel=closed starts collapsed, ?ask=off = plain-Ed baseline */
 const FLAGS = new URLSearchParams(location.search);
 const STUDY = FLAGS.get("study")==="1", PANEL_CLOSED = FLAGS.get("panel")==="closed", ASK_OFF = FLAGS.get("ask")==="off";
 /* Event log kept in memory only (no download in this version) */
@@ -1884,7 +2165,12 @@ $("#cats").addEventListener("click", e => {
 });
 
 /* ===================== THREAD LIST ===================== */
-function itemStatus(t){ if(t.type!=="q" && !(t.comments||[]).length) return {k:"post", text:plain(t.body)}; return bestReply(t); }
+/* Reliability of a whole thread: staff-written posts are Staff, staff-approved student posts Confirmed, otherwise the best reply decides. */
+function itemStatus(t){
+  if(t.type!=="q" && t.by.staff) return {k:"spost", text:plain(t.body)};
+  if(t.approved) return {k:"ok", text:plain(t.body)};
+  if(t.type!=="q" && !(t.comments||[]).length) return {k:"post", text:plain(t.body)};
+  return bestReply(t); }
 function firstSentence(x){ const m = x.match(/^(.{20,150}?[.!?])(\s|$)/); return m ? m[1] : (x.length>130 ? x.slice(0,128)+"…" : x); }
 function itemHTML(t, withStatus){
   const c = CAT[t.cat];
@@ -1893,8 +2179,8 @@ function itemHTML(t, withStatus){
   if(withStatus){ const r = itemStatus(t); l3 = `<div class="l3">${statusTag(r.k)}<span>${esc(firstSentence(r.text))}</span></div>`; }
   return `<button class="item${state.open===t.id?" on":""}" data-id="${t.id}">
     <div class="l1"><span class="dot${state.read.has(t.id)?" read":""}"></span>${ICON[t.type]}<span class="ti">${esc(t.title)}</span>${t.answered?ICON.tick:""}${t.grp.startsWith("pin")?ICON.pin:""}</div>
-    <div class="l2"><span class="c" style="color:${c.text}">${esc(short)}</span><span class="au">${esc(t.by.name)}</span>${t.by.staff?'<span class="staff">STAFF</span>':""}<span>${esc(t.age)}</span>
-      <span class="r"><span>${ICON.com}${t.com}${t.newc?` <span class="new">(${t.newc} new)</span>`:""}${t.unres?` <span class="new">(${t.unres} unresolved)</span>`:""}</span>${t.likes?`<span>${ICON.heart}${t.likes}</span>`:""}</span></div>${l3}
+    <div class="l2"><span class="c" style="color:${c.text}">${esc(short)}</span><span class="au">${esc(t.by.name)}</span>${t.by.staff?'<span class="staff">STAFF</span>':""}${t.by.you?'<span class="you">YOU</span>':""}<span>${esc(t.age)}</span>
+      <span class="r"><span>${ICON.com}${t.com}${t.newc?` <span class="new">(${t.newc} new)</span>`:""}${t.unres?` <span class="new">(${t.unres} unresolved)</span>`:""}</span>${likeN(t)?`<span>${ICON.heart}${likeN(t)}</span>`:""}</span></div>${l3}
   </button>`;
 }
 function passFilter(t){
@@ -1908,19 +2194,22 @@ function passFilter(t){
 /* List search: exact text in title/category, else every query word (stemmed, with course synonyms) appears in title or post body. */
 const matchesQ = (t,q) => {
   if(!q) return true;
-  if((t.title+" "+t.cat).toLowerCase().includes(q.toLowerCase())) return true;
+  if((t.title+" "+t.cat+" "+t.by.name).toLowerCase().includes(q.toLowerCase())) return true;
   try{ const qt = toks(q); if(!qt.length) return false;
     if(!t._tk) t._tk = new Set(toks(t.title+" "+plain(t.body||"")));
     return qt.every(w=>t._tk.has(w)); }catch(e){ return false; }
 };
-function filteredThreads(){ const q = state.q.trim(); return THREADS.filter(t => (!state.cat || t.cat===state.cat) && matchesQ(t,q) && passFilter(t)); }
+/* Author filter ("Posts by John Smith"): threads the person wrote, or replied in. Set by clicking a name in a thread. */
+const wroteIn = (t, name) => t.by.name===name || (t.comments||[]).some(c => [c, ...(c.kids||[])].some(k => k.by.name===name));
+function filteredThreads(){ const q = state.q.trim(); return THREADS.filter(t => (!state.cat || t.cat===state.cat) && (!state.author || wroteIn(t, state.author)) && matchesQ(t,q) && passFilter(t)); }
 const FILTERS = {staff:"Staff answered", none:"Unanswered", unread:"Unread"};
-const BRIDGE = {weekly:"the pinned weekly threads", materials:"3 student threads", scope:"the Quiz 4 page and Syllabus", cluster:"3 matching threads and the Syllabus", missed:"your updates since Friday", curve:"course pages (no official answer exists)", clarify:"after checking what you mean"};
+const BRIDGE = {names:"John Smith's posts and replies", weekly:"the pinned weekly threads", materials:"3 student threads", scope:"the Quiz 4 page and Syllabus", cluster:"3 matching threads and the Syllabus", missed:"your updates since Friday", curve:"course pages (no official answer exists)", clarify:"after checking what you mean"};
 function renderList(){
   const q = state.q.trim();
   const ts = filteredThreads();
   let h = "";
-  if(state.cat || q || state.filter){
+  if(state.cat || q || state.filter || state.author){
+    if(state.author) h += `<div class="reshead"><span>${ts.length} thread${ts.length===1?"":"s"} by ${esc(state.author)}</span></div>`;
     if(q){
       const nStaff = THREADS.filter(t => (!state.cat || t.cat===state.cat) && matchesQ(t,q) && ["staff","ok"].includes(itemStatus(t).k)).length;
       h += `<div class="reshead"><span>${ts.length} result${ts.length===1?"":"s"}</span><button class="chipb${state.filter==="staff"?" on":""}" data-staffonly>${state.filter==="staff"?"✓ ":""}Staff answered (${nStaff})</button></div>`;
@@ -1936,7 +2225,7 @@ function renderList(){
     h += `<div class="group">Last Week</div>` + ts.filter(t=>t.grp==="last").map(t=>itemHTML(t)).join("");
   }
   $("#list").innerHTML = h;
-  $("#fActive").innerHTML = state.filter ? `<button class="fpill" data-fclear title="Clear filter">${FILTERS[state.filter]} ×</button>` : "";
+  $("#fActive").innerHTML = (state.author ? `<button class="fpill" data-aclear title="Show all threads again">Posts by ${esc(state.author)} ×</button>` : "") + (state.filter ? `<button class="fpill" data-fclear title="Clear filter">${FILTERS[state.filter]} ×</button>` : "");
   const bridge = $("#askBridge");
   if(q){
     const k = route(q); bridge.classList.add("show");
@@ -1947,7 +2236,7 @@ $("#list").addEventListener("click", e => {
   if(e.target.closest("#showMore")){ state.showMore=!state.showMore; renderList(); return; }
   if(e.target.closest("[data-staffonly]")){ state.filter = state.filter==="staff" ? null : "staff"; renderList(); log("filter",{f:state.filter, via:"results"}); return; }
   const o3 = e.target.closest("[data-open3]"); if(o3){ state.ret=null; openThread(+o3.dataset.open3); log("open",{ref:"t:"+o3.dataset.open3, via:"no-results"}); return; }
-  const it = e.target.closest(".item"); if(it){ state.ret=null; state.retDraft=null; openThread(+it.dataset.id); log("open",{ref:"t:"+it.dataset.id, via:"list"}); }
+  const it = e.target.closest(".item"); if(it){ state.ret=null; state.retDraft=null; state.openVia="list"; openThread(+it.dataset.id); state.openVia=null; log("open",{ref:"t:"+it.dataset.id, via:"list"}); }
 });
 $("#q").addEventListener("input", e => { state.q = e.target.value; state.ret = null; renderList(); });
 $("#q").addEventListener("keydown", e => {
@@ -1956,6 +2245,7 @@ $("#q").addEventListener("keydown", e => {
 $("#askBridge").addEventListener("click", () => { log("bridge",{q:state.q, via:"click"}); openChat(); ask(state.q.trim()); });
 $(".filterbar").addEventListener("click", e => {
   if(e.target.closest("[data-fclear]")){ state.filter=null; renderList(); return; }
+  if(e.target.closest("[data-aclear]")){ state.author=null; renderList(); log("author_filter",{name:null}); return; }
   if(e.target.closest("#filterBtn")){ const m=$("#fmenu"); m.hidden=!m.hidden; return; }
   const o = e.target.closest("[data-f]"); if(o){ state.filter = o.dataset.f || null; $("#fmenu").hidden = true; renderList(); log("filter",{f:state.filter, via:"menu"}); }
 });
@@ -1964,18 +2254,18 @@ document.addEventListener("click", e => { const m=$("#fmenu"); if(m && !m.hidden
 function revealInList(id){
   const t = byId[id]; if(!t) return;
   const visible = filteredThreads().some(x=>x.id===id);
-  if((state.q.trim() || state.cat || state.filter) && !visible){
-    state.ret = {q:state.q, cat:state.cat, filter:state.filter, scroll:$("#listScroll").scrollTop};
-    state.q=""; $("#q").value=""; state.cat=null; state.filter=null; renderCats();
+  if((state.q.trim() || state.cat || state.filter || state.author) && !visible){
+    state.ret = {q:state.q, cat:state.cat, filter:state.filter, author:state.author, scroll:$("#listScroll").scrollTop};
+    state.q=""; $("#q").value=""; state.cat=null; state.filter=null; state.author=null; renderCats();
   }
-  if(!state.q.trim() && !state.cat && !state.filter && t.grp==="pinmore") state.showMore = true;
+  if(!state.q.trim() && !state.cat && !state.filter && !state.author && t.grp==="pinmore") state.showMore = true;
   renderList();
   const el = $(`.item[data-id="${id}"]`);
   if(el){ el.scrollIntoView({block:"center",behavior:"smooth"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 }
 function backToResults(){
   const r = state.ret; if(!r) return;
-  state.q=r.q; $("#q").value=r.q; state.cat=r.cat; state.filter=r.filter; state.ret=null;
+  state.q=r.q; $("#q").value=r.q; state.cat=r.cat; state.filter=r.filter; state.author=r.author||null; state.ret=null;
   renderCats(); renderList(); $("#listScroll").scrollTop = r.scroll;
   const nb=$("#pane [data-backres]"); if(nb) nb.remove();
 }
@@ -1986,17 +2276,35 @@ function emptyPane(){
   $("#app").classList.remove("has-thread");
   $("#pane").innerHTML = `<div class="empty"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h15v11H7l-5 4V3zm17 4h3v14l-4-3H8v-2h11V7z"/></svg>Select a thread</div>`;
 }
+function relOfComment(c){ return c.by.staff ? "staff" : c.endorsed ? "ok" : "no"; }
+function postRel(t){ return t.by.staff ? "spost" : t.approved ? "ok" : "no"; }
+const ASK_THIS = ref => `<button class="askthis" data-askabout="${ref}" title="Attach this to Ask Ed as context">${ICON.spark}Ask Ed about this</button>`;
+/* Screenshot mock (a classmate's capture of an outdated / wrong assignment prompt). */
+function shotHTML(){
+  return `<figure class="shot" data-shotzoom title="Click to enlarge"><div class="sh-img" role="img" aria-label="Screenshot of a Canvas assignment page: Team Project: Final Report, due Thursday December 10, at most 20 pages including appendices">
+    <div class="sh-bar"><i></i><i></i><i></i><span>gatech.instructure.com/courses/6750/assignments/final-report</span></div>
+    <div class="sh-body"><div class="sh-nav"><b>C</b><i></i><i></i><i></i><i></i></div>
+    <div class="sh-main"><div class="sh-crumb">CS6750 › Assignments › Team Project: Final Report</div>
+      <div class="sh-h">Team Project: Final Report</div>
+      <div class="sh-meta"><span><b>Due</b> Thu Dec 10 by 11:59pm</span><span><b>Points</b> 150</span><span><b>Submitting</b> a file upload</span></div>
+      <p>Submit one PDF per team. Your report may be <b>at most 20 pages, including appendices</b>. Use the course template.</p>
+      <p class="sh-faint">The rubric is attached below.</p></div></div></div>
+    <figcaption>🖼 Screenshot 2026-11-14 at 21.07.png · 214 KB</figcaption></figure>`;
+}
+const thumbHTML = () => `<span class="thumb" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
 function commentHTML(c){
-  return `<div class="cmt">${avatar(c.by,true)}<div class="cb">
-    <div class="ch"><span class="n">${esc(c.by.name)}</span>${c.by.staff?'<span class="staff">STAFF</span> ':""}${c.endorsed?'<span class="endorsed">ENDORSED</span> ':""}${esc(c.age)}</div>
-    <div class="cx">${c.text.startsWith("<")?c.text:`<p>${c.text}</p>`}</div>
-    <div class="ca"><span>♡ Reply</span><span>···</span></div>
+  const body = (c.text.startsWith("<")?c.text:`<p>${c.text}</p>`) + (c.shot ? shotHTML() : "");
+  const own = c.pid && !c.pid.startsWith("c"+c.cid) ;
+  return `<div class="cmt" data-rel="${relOfComment(c)}" data-cid="${c.cid}">${avatar(c.by,true)}<div class="cb">
+    <div class="ch"><span class="n byname" data-author="${esc(c.by.name)}" title="Show posts by ${esc(c.by.name)}">${esc(c.by.name)}</span>${c.by.staff?'<span class="staff">STAFF</span> ':""}${c.by.you?'<span class="you">YOU</span> ':""}${c.endorsed && !c.by.staff?'<span class="endorsed" title="Confirmed: written by a student and endorsed by course staff.">Confirmed</span> ':""}${esc(c.age)}</div>
+    ${own ? `<div class="cx">${body}</div>` : `<div class="cx hlp" id="pp-${c.pid}"><span class="citedby">✦ CITED BY ASK ED</span>${body}</div>`}
+    <div class="ca"><span>♡ Reply</span><span>···</span>${ASK_THIS(c.cid)}</div>
     ${c.kids?`<div class="kids">${c.kids.map(commentHTML).join("")}</div>`:""}
   </div></div>`;
 }
 function navRow(nav){
   nav = nav || {}; const b = [];
-  if(state.ret) b.push(`<button class="navb" data-backres>‹ Back to results${state.ret.q.trim()?` for “${esc(state.ret.q.trim())}”`:state.ret.cat?` in ${esc(state.ret.cat)}`:""}</button>`);
+  if(state.ret) b.push(`<button class="navb" data-backres>‹ Back to results${state.ret.q.trim()?` for “${esc(state.ret.q.trim())}”`:state.ret.author?` by ${esc(state.ret.author)}`:state.ret.cat?` in ${esc(state.ret.cat)}`:""}</button>`);
   if(nav.back){ const [k,i] = nav.back.split(":"); const lab = k==="t" ? "#"+i : (DOCS[i] ? DOCS[i].title : "previous page"); b.push(`<button class="navb" data-backprev="${nav.back}">‹ Back to ${esc(lab)}</button>`); }
   if(nav.retq && state.retDraft!=null) b.push(`<button class="navb" data-retq>‹ Return to my question</button>`);
   if(nav.draft && state.draft) b.push(`<button class="navb" data-backdraft>‹ Back to my draft</button>`);
@@ -2004,7 +2312,8 @@ function navRow(nav){
 }
 function openThread(id, passage, nav){
   const t = byId[id]; if(!t) return;
-  state.open = id; state.paneRef = "t:"+id; state.read.add(id); state.seen.add(id);
+  state.open = id; state.paneRef = "t:"+id; state.read.add(id); state.seen.add(id); if(id===SHOT_ID) state.shotThreadSeen = true;
+  (t.comments||[]).forEach(c=>{ if(c.by.you) (c.kids||[]).forEach(k=>state.actRead.add(k.cid)); }); actBadge();
   const c = CAT[t.cat];
   const isQ = t.type==="q";
   const disc = isQ
@@ -2020,12 +2329,12 @@ function openThread(id, passage, nav){
     <button class="pane-back" data-paneback>‹ All threads</button>
     ${navRow(nav)}
     <h1 class="t-title">${esc(t.title)} <small>#${t.id}</small></h1>
-    <div class="t-meta">${avatar(t.by)}<div class="who"><span class="n">${esc(t.by.name)}</span> ${t.by.staff?'<span class="staff">STAFF</span>':""}<div class="s">${esc(t.when)} in <span style="color:${c.text}">${esc(t.cat)}</span></div></div>
+    <div class="t-meta">${avatar(t.by)}<div class="who"><span class="n byname" data-author="${esc(t.by.name)}" title="Show posts by ${esc(t.by.name)}">${esc(t.by.name)}</span> ${t.by.staff?'<span class="staff">STAFF</span>':""}${t.by.you?'<span class="you">YOU</span>':""}<div class="s">${esc(t.when)} in <span style="color:${c.text}">${esc(t.cat)}</span></div></div>
       <div class="t-stats">${t.grp.startsWith("pin")?`<div class="pinned">${ICON.pin}PINNED</div>`:""}<button class="tst${star?" on":""}" data-star>★<span>${star?"STARRED":"STAR"}</span></button><button class="tst${watch?" on":""}" data-watch>👁<span>${watch?"WATCHING":"WATCH"}</span></button><div><b>${t.views}</b>VIEWS</div></div></div>
     ${banner}
-    <div class="t-body"><button class="likecol${liked?" on":""}" data-like aria-label="Like">${ICON.heartO}<span>${t.likes+(liked?1:0)}</span></button><div class="prose">${t.body}
+    <div class="t-body"><button class="likecol${liked?" on":""}" data-like aria-label="Like">${ICON.heartO}<span>${likeN(t)}</span></button><div class="prose">${t.body}
       ${t.approved?`<p>${statusBadge("ok")}</p>`:""}
-      <div class="actions"><span>Comment</span><span>···</span></div></div></div>
+      <div class="actions"><span>Comment</span><span>···</span>${ASK_THIS("p"+t.id)}</div></div></div>
     ${note}
     ${disc}
   </article>`;
@@ -2043,25 +2352,34 @@ function openDoc(key, passage, nav){
   $("#pane").innerHTML = `<article class="thread doc">
     <button class="pane-back" data-paneback>‹ All threads</button>
     ${navRow(nav)}
-    <div class="docbar"><span class="k">COURSE PAGE</span><span>${esc(d.crumb)}</span><button data-canvas>Open in Canvas ${ICON.ext}</button></div>
-    <h1>${esc(d.title)}</h1><div class="sub">${esc(d.sub)}</div><div class="prose">${d.html}</div></article>`;
+    <div class="docbar"><span class="k">Official course page</span><span>${esc(d.crumb)}</span><button data-canvas>Open in Canvas ${ICON.ext}</button></div>
+    <h1>${esc(d.title)}</h1><div class="sub">${statusBadge("course")}${esc(d.sub)}</div><div class="prose">${d.html}</div></article>`;
   $("#pane").scrollTop = 0;
   checkTasks("d", key);
   if(passage) highlight(passage);
+}
+/* Clicking a person's name (Ed-style) filters the thread list to their posts; removable with the pill's ×. */
+function filterByAuthor(name){
+  state.author = name; state.q = ""; $("#q").value = ""; state.cat = null; state.filter = null; state.ret = null; renderCats();
+  // narrow screens show the list or the thread, not both: go to the list
+  if(window.innerWidth <= 760){ state.open = null; emptyPane(); if(!$("#app").classList.contains("chat-off")) toggleChat(); }
+  renderList(); $("#listScroll").scrollTop = 0;
+  log("author_filter",{name});
 }
 /* Cited passages stay highlighted until another source opens or the × is clicked. */
 function highlight(pid){
   const el = document.getElementById("pp-"+pid); if(!el) return;
   document.querySelectorAll(".hlp.hl").forEach(x=>{ if(x!==el) x.classList.remove("hl"); });
-  const cb = el.querySelector(".citedby"); if(cb && !cb.querySelector("[data-hlx]")) cb.insertAdjacentHTML("beforeend", ` <button class="hlx" data-hlx title="Remove highlight">×</button>`);
+  const cb = el.querySelector(".citedby"); if(cb) cb.innerHTML = `✦ CITED BY ASK ED · ${statusTag(relOf(el))} <button class="hlx" data-hlx title="Remove highlight">×</button>`;
   setTimeout(()=>{ el.scrollIntoView({block:"center",behavior:"smooth"}); el.classList.add("hl"); }, 60);
-  if(cb && !state.viaMissed) doneTask("source");  // the passage is shown with "CITED BY ASK ED": the participant found the source (links in the "what you missed" summary don't count)
 }
+/* Reliability of a cited passage: course page, the reply it sits in, or the thread's opening post. */
+function relOf(el){ if(el.closest(".doc")) return "course"; const c = el.closest(".cmt"); if(c && c.dataset.rel) return c.dataset.rel; const t = byId[state.open]; return t ? postRel(t) : "post"; }
 function seqLabel(){
   const ps = state.pseq; if(!ps) return;
   const pid = ps.refs[ps.i].split(":")[2]; const el = document.getElementById("pp-"+pid); if(!el) return;
   const cb = el.querySelector(".citedby");
-  if(cb) cb.innerHTML = `✦ CITED BY ASK ED · Passage ${ps.i+1} of ${ps.refs.length} <button class="nextp" data-nextp>Next ›</button> <button class="hlx" data-hlx title="Remove highlight">×</button>`;
+  if(cb) cb.innerHTML = `✦ CITED BY ASK ED · ${statusTag(relOf(el))} · Passage ${ps.i+1} of ${ps.refs.length} <button class="nextp" data-nextp>Next ›</button> <button class="hlx" data-hlx title="Remove highlight">×</button>`;
 }
 function nextPassage(){ const ps = state.pseq; if(!ps) return; ps.i = (ps.i+1) % ps.refs.length; highlight(ps.refs[ps.i].split(":")[2]); seqLabel(); }
 function toggleIn(set, id){ if(set.has(id)) set.delete(id); else set.add(id); return set.has(id); }
@@ -2070,6 +2388,9 @@ $("#pane").addEventListener("click", e => {
   if(g("[data-paneback]")){ state.open=null; emptyPane(); document.querySelectorAll(".item.on").forEach(x=>x.classList.remove("on")); return; }
   if(g("[data-canvas]")){ toast("In the live version this opens the page in Canvas. Here it is previewed inside Ed."); return; }
   if(g("[data-hlx]")){ const h=g(".hlp"); if(h) h.classList.remove("hl"); return; }
+  const au = g("[data-author]"); if(au){ filterByAuthor(au.dataset.author); return; }
+  const aa = g("[data-askabout]"); if(aa){ attachCtx(aa.dataset.askabout); return; }
+  const sz = g("[data-shotzoom]"); if(sz){ sz.classList.toggle("zoom"); log("shot_zoom",{on:sz.classList.contains("zoom")}); return; }
   if(g("[data-nextp]")){ nextPassage(); return; }
   const o2 = g("[data-open2]"); if(o2){ e.preventDefault(); openSource(o2.dataset.open2, null, o2.dataset.via||"banner"); return; }
   if(g("[data-backres]")){ backToResults(); return; }
@@ -2082,7 +2403,7 @@ $("#pane").addEventListener("click", e => {
   const ct = g("[data-ctype]"); if(ct){ state.draft.type = ct.dataset.ctype; openCompose(); return; }
   const st = g("[data-star]"); if(st){ const on = toggleIn(state.star, state.open); st.classList.toggle("on",on); st.querySelector("span").textContent = on?"STARRED":"STAR"; toast(on?"Starred: you'll find it under Starred threads.":"Unstarred."); return; }
   const wa = g("[data-watch]"); if(wa){ const on = toggleIn(state.watch, state.open); wa.classList.toggle("on",on); wa.querySelector("span").textContent = on?"WATCHING":"WATCH"; toast(on?"Watching: you'll be notified about new replies.":"Stopped watching."); return; }
-  const lk = g("[data-like]"); if(lk){ const t = byId[state.open]; const on = toggleIn(state.liked, state.open); lk.classList.toggle("on",on); lk.querySelector("span").textContent = t.likes+(on?1:0); return; }
+  const lk = g("[data-like]"); if(lk){ const t = byId[state.open]; const on = toggleIn(state.liked, state.open); lk.classList.toggle("on",on); lk.querySelector("span").textContent = likeN(t); renderList(); return; }
 });
 /* New Thread form with duplicate suggestions under the title */
 function openCompose(pre){
@@ -2121,7 +2442,10 @@ function renderComposeDups(){
 /* ===================== CHAT ===================== */
 const SUGG = [
   {k:"weekly",    icon:ICON.cal,  q:"Where is this week's discussion?",                       d:"Finds the current weekly threads"},
-  {k:"materials", icon:ICON.book, q:"Has anyone shared study material for Quiz 4?",           d:"Ranks student threads with summaries"},
+  // The study-material card is typed with typos on purpose: the answer shows how Ed corrected them. Chips use the clean wording (chip).
+  {k:"materials", icon:ICON.book, q:"Has anyone shared study matrial for Quizz 4?", chip:"Has anyone shared study material for Quiz 4?", d:"Ranks student threads with summaries (typos are fine)"},
+  {k:"names",     icon:ICON.person, q:"What has John Smith posted?",                          d:"Recognises people and lists their posts and replies"},
+  // scope: kept for typed/bridged questions only; not offered on cards or chips any more.
   {k:"scope",     icon:ICON.doc,  q:"What's the scope of Quiz 4?",                             d:"Answers from the syllabus and quiz page"},
   {k:"cluster",   icon:ICON.cluster, q:"Has anyone asked if optional readings are on the quiz?", d:"Groups every thread asking the same thing"},
   {k:"missed",    icon:ICON.clock, q:"What did I miss since my last visit?",                  d:"Short summary of new posts and answers"},
@@ -2129,7 +2453,7 @@ const SUGG = [
 ];
 /* Ask Ed navigation: home screen <-> conversations; conversations are kept in "Recent". */
 function saveConv(){
-  if(state.view!=="chat") return;
+  if(state.view!=="chat" || !$("#chatScroll .msg-u")) return;  // nothing left to keep (e.g. a question dropped before its answer)
   const html = $("#chatScroll").innerHTML;
   if(state.cur!=null) state.history[state.cur].html = html;
   else { const u = $("#chatScroll .msg-u div"); state.history.unshift({title: u ? u.textContent : "Question", html, n:0}); }
@@ -2157,7 +2481,7 @@ function missedCardHTML(){
   if(!missedLeft()) return `<div class="missed-card done"><div class="mh">${ICON.check} You're caught up since Fri 6:00 pm<span class="when"><button data-k="missed">Show again</button></span></div>${state.daily?`<div class="daily">Daily summary: on (sample)</div>`:""}</div>`;
   const b = (ref,html) => { const id=+ref.split(":")[1]; return `<button data-open="${ref}" class="${state.read.has(id)?"readd":""}">${html}</button>`; };
   return `<div class="missed-card"><div class="mh">${ICON.clock} What you missed<span class="when">since Fri 6:00 pm</span></div>
-      <ul><li>${b("t:2847:sg2","Anika's <b>Quiz 4 study pack</b>, staff-endorsed")}</li><li>${b("t:2842:app1","Staff answered the <b>appendix page-limit</b> question")}</li><li>${b("t:2849:fh13","Friday Humor is up")} · ${b("t:2851","Team Lantern needs testers")}</li></ul>
+      <ul><li>${b("t:2847:sg2","Anika's <b>Quiz 4 study pack</b>, confirmed by staff")}</li><li>${b("t:2842:app1","Staff answered the <b>appendix page-limit</b> question")}</li><li>${b("t:2852","A classmate posted a <b>screenshot of the report prompt</b>")}</li><li>${b("t:2850:pdf1","Solved: <b>figures jumping</b> in Word-to-PDF export")}</li><li>${b("t:2849:fh13","Friday Humor is up")} · ${b("t:2851","Team Lantern needs testers")}</li></ul>
       <button class="go" data-k="missed">Show summary</button>${state.daily?`<div class="daily">Daily summary: on (sample)</div>`:""}</div>`;
 }
 function updateCounts(){
@@ -2168,7 +2492,7 @@ function updateCounts(){
 }
 function welcome(){
   const rec = state.history.length ? `<div class="recent"><div class="sugg-l">YOUR RECENT QUESTIONS</div>${state.history.map((h,i)=>{const n=(h.html.match(/class="msg-u"/g)||[]).length;return `<button class="rec" data-conv="${i}">${ICON.clock}<span class="x">${esc(h.title)}</span><span class="m">${n>1?n+" questions":"1 question"}</span></button>`}).join("")}</div>` : "";
-  const tryAsk = `<div class="sugg-l" id="tryAsk" style="margin-top:16px">TRY ASKING</div>${SUGG.filter(s=>!["missed","weekly","curve","cluster"].includes(s.k)).map(s=>`<button class="sugg" data-k="${s.k}"><span class="si">${s.icon}</span><span><b>${esc(s.q)}</b><span>${esc(s.d)}</span></span></button>`).join("")}`;
+  const tryAsk = `<div class="sugg-l" id="tryAsk" style="margin-top:16px">TRY ASKING</div>${SUGG.filter(s=>!["missed","weekly","curve","cluster","scope"].includes(s.k)).map(s=>`<button class="sugg" data-k="${s.k}"><span class="si">${s.icon}</span><span><b>${esc(s.q)}</b><span>${esc(s.d)}</span></span></button>`).join("")}`;
   $("#chatScroll").innerHTML = `<div class="welcome">
     <div class="big">${ICON.spark.replace('width="11" height="11"','width="20" height="20"')}</div>
     <h2>Ask anything about CS6750</h2>
@@ -2178,21 +2502,23 @@ function welcome(){
     ${tryAsk}
   </div>`;
 }
-function viaOf(el){ return el.classList.contains("cite")?"citation":el.classList.contains("src")?"source-card":el.closest(".digest")?"digest":el.closest(".missed-card")?"home-missed":el.classList.contains("weekrow")?"week-row":el.classList.contains("crow2")?"cluster-row":el.closest(".cluster")?"cluster-graph":"chat"; }
+function viaOf(el){ return el.classList.contains("prow")?"names-row":el.classList.contains("uctx")?"context-chip":el.classList.contains("cite")?"citation":el.classList.contains("src")?"source-card":el.closest(".digest")?"digest":el.closest(".missed-card")?"home-missed":el.classList.contains("weekrow")?"week-row":el.classList.contains("crow2")?"cluster-row":el.closest(".cluster")?"cluster-graph":"chat"; }
 $("#chatScroll").addEventListener("click", e => {
   const g = sel => e.target.closest(sel);
   const cv = g("[data-conv]"); if(cv){ openConv(+cv.dataset.conv); return; }
   if(g("[data-skip]")){ state.fast = true; if(state.wake) state.wake(); log("skip",{}); return; }
   const tz = g("[data-tz]"); if(tz){ tz.closest(".tzline").innerHTML = tzHTML(tz.dataset.tz); return; }
   const s = g(".sugg, .follow button[data-k], .missed-card [data-k], .interp button[data-k]");
-  if(s){ const sg = SUGG.find(x=>x.k===s.dataset.k); if(sg){ log("chip",{k:sg.k}); ask(sg.q, sg.k); } return; }
+  if(s){ const sg = SUGG.find(x=>x.k===s.dataset.k); if(sg){ log("chip",{k:sg.k}); ask(s.classList.contains("sugg") ? sg.q : (sg.chip||sg.q), sg.k); } return; }
+  const rq = g("[data-relq]"); if(rq){ const x = rq.nextElementSibling; x.hidden = !x.hidden; rq.setAttribute("aria-expanded", String(!x.hidden)); log("labels_help",{open:!x.hidden}); return; }
   const c = g("[data-open]");
   if(c){
     $("#chatScroll").querySelectorAll(".active").forEach(x=>x.classList.remove("active"));
     c.classList.add("active","visited");
     const via = viaOf(c);
     state.viaMissed = (via==="digest" || via==="home-missed");
-    openSource(c.dataset.open, c, via); state.viaMissed = false; return;
+    const am = c.closest(".msg-a"); state.srcAns = am ? (am.dataset.k||"other") : null;  // which Ask Ed answer the link sits in (screenshot task)
+    openSource(c.dataset.open, c, via); state.viaMissed = false; state.srcAns = null; return;
   }
   const st = g(".steps-t"); if(st){ st.parentElement.classList.toggle("open"); return; }
   const fb = g("[data-fb]"); if(fb){
@@ -2215,7 +2541,9 @@ function openSource(ref, el, via){
     const msg = el.closest(".msg-a");
     if(msg){ const refs = [...new Set([...msg.querySelectorAll(`.cite[data-open^="t:${id}:"]`)].map(x=>x.dataset.open))]; if(refs.length>1) state.pseq = {refs, i:Math.max(0, refs.indexOf(ref))}; }
   }
+  state.openVia = via||"chat";
   if(kind==="t"){ revealInList(+id); openThread(+id, pass, nav); } else openDoc(id, pass, nav);
+  state.openVia = null;
   if(state.pseq) setTimeout(seqLabel, 80);
   log("open",{ref, via:via||"chat"});
 }
@@ -2228,14 +2556,18 @@ function copyAnswer(msg){
   try{ navigator.clipboard.writeText(text).then(ok, fallback); }catch(err){ fallback(); }
   log("copy",{});
 }
-// One status vocabulary everywhere: Staff answer · Staff-endorsed · Students only · Unanswered (+ Official course page, Staff post).
-const STATUS = {staff:["ok","Staff answer"], ok:["ok","Staff-endorsed"], course:["course","Official course page"], no:["no","Students only"], none:["none","Unanswered"], spost:["post","Staff post"], post:["post","Post"]};
-function statusBadge(k){ const [c,l]=STATUS[k]||STATUS.post; return `<span class="badge ${c}">${c==="ok"||c==="course"?ICON.check+" ":""}${l}</span>`; }
-function statusTag(k){ const map={staff:"staff",ok:"staff",course:"course",no:"student",none:"none",spost:"post",post:"post"}; return `<span class="stag ${map[k]||"post"}">${(STATUS[k]||STATUS.post)[1]}</span>`; }
+// Reliability labels: exactly four everywhere (Staff · Confirmed · Student · Unanswered) + "Official course page".
+// Keys: staff = staff reply, spost = staff-written post (both "Staff"); ok = staff-endorsed student post/answer ("Confirmed"); no / post = students only ("Student").
+const STATUS = {staff:["stf","Staff"], spost:["stf","Staff"], ok:["ok","Confirmed"], course:["crs","Official course page"], no:["no","Student"], post:["no","Student"], none:["none","Unanswered"]};
+const REL_HELP = {stf:"Staff: written by course staff (the instructor or a TA).", ok:"Confirmed: written by a student and endorsed by course staff.", no:"Student: written by students only. No staff member has checked it.", none:"Unanswered: nobody has replied yet.", crs:"Official course page: the Syllabus, Schedule or an assignment page on Canvas."};
+function statusBadge(k){ const [c,l]=STATUS[k]||STATUS.post; return `<span class="badge ${c}" title="${esc(REL_HELP[c])}">${c==="ok"||c==="crs"?ICON.check+" ":""}${l}</span>`; }
+function statusTag(k){ const [c,l]=STATUS[k]||STATUS.post; return `<span class="stag ${c==="no"?"student":c}" title="${esc(REL_HELP[c])}">${c==="ok"?"✓ ":""}${l}</span>`; }
+// "What do these labels mean?" explainer (inline, toggled by [data-relq]).
+function relHelpHTML(){ return `<div class="relbox"><button class="relq" data-relq aria-expanded="false">ⓘ What do these labels mean?</button><div class="relx" hidden>${[["staff","stf"],["ok","ok"],["no","no"],["none","none"],["course","crs"]].map(([k,c])=>`<div>${statusTag(k)}<span>${esc(REL_HELP[c].split(": ")[1])}</span></div>`).join("")}<span class="relf">Labels come from who wrote or endorsed a post, not from the AI.</span></div></div>`; }
 function cite(n, ref, label){ return `<button class="cite" data-open="${ref}">${n}<span class="tip">${esc(label)}</span></button>`; }
 function srcCard(n, s){
   return `<button class="src" data-open="${s.ref}">
-    <div class="r1"><span class="rk">${n}</span>${s.course?`<span class="badge course">COURSE PAGE</span>`:`<span class="cn" style="color:${CAT[s.cat].text}">${esc(s.cat)}</span>`}
+    <div class="r1"><span class="rk">${n}</span>${s.course?`<span class="cn" style="color:var(--purple-text)">Canvas</span>`:`<span class="cn" style="color:${CAT[s.cat].text}">${esc(s.cat)}</span>`}
       <span class="score" title="Why ranked here: ${s.score>=.85?"it closely matches":"it partly matches"} your question. Similarity ${s.score.toFixed(2)} (embedding cosine).">${s.score>=.85?"Strong match":s.score>=.7?"Good match":"Partial match"}<span class="bar"><i style="width:${Math.round(s.score*100)}%"></i></span></span></div>
     <div class="tt">${esc(s.title)}</div>
     <div class="sm"><span class="ai">AI SUMMARY</span>${s.sum}</div>
@@ -2244,6 +2576,19 @@ function srcCard(n, s){
   </button>`;
 }
 
+/* John Smith (course instructor): his posts and replies, newest first, for the names answer. JOHN_IDS: threads he wrote in (pass-2 task hook). */
+const JOHN = [
+ {ref:"t:2839:jr2", kind:"Reply", id:2839, age:"20h", sum:"References and appendices don't count toward the final report's 12 pages; keep the main argument in the body."},
+ {ref:"t:2801:jq4", kind:"Reply", id:2801, age:"1d",  sum:"He'll post an announcement when the Quiz 4 window opens on Monday; the exact times are on the Quiz 4 page."},
+ {ref:"t:2839:jr1", kind:"Post",  id:2839, age:"2d",  sum:"Final team report instructions are on Canvas: one PDF, at most 12 pages, due Sunday, December 13, 11:59 pm AoE."},
+ {ref:"t:2836:pr1", kind:"Post",  id:2836, age:"3d",  sum:"Anonymised sample peer-review comments that show vague versus specific, actionable feedback."},
+ {ref:"t:2702:"+johnReplyPid(2702),kind:"Reply", id:2702, age:"Nov 2", sum:"Opened the change log: no date changes yet, everything matches the Canvas schedule."},
+ {ref:"t:2702:cal1",kind:"Post",  id:2702, age:"Nov 2", sum:"The Canvas schedule is the source of truth for deadlines; any date changes get logged in this thread."}
+];
+function johnReplyPid(id){ const k = Object.values(CMT).find(x=>x.t.id===id && x.c.by.name==="John Smith"); return k ? k.c.pid : ""; }
+const JOHN_IDS = [...new Set(JOHN.map(j=>j.id))];
+/* Screenshot thread (#2852, reply 2852-1 has the image) and its official sources (pass-2 task hooks). */
+const SHOT_ID = 2852, SHOT_OFFICIAL = ["d:teamreport", "t:2839"];
 const SCRIPTS = {
  weekly: {
   steps:[["Read your question: you want <b>this week's</b> discussion threads", 220],
@@ -2255,9 +2600,9 @@ const SCRIPTS = {
     return `<p>It's <b>Week 13</b> (Nov 16 – 22). The weekly threads are pinned at the top of the list, but most were hidden under <i>Show 7 more</i>, so I expanded it. I opened the newest one, <b>Friday Humor, Week 13</b>, for you ${cite(1,"t:2849:fh13","Friday Humor, Week 13 · #2849")}.</p>
       <div>${wk.map(([d,id])=>{const t=byId[id];return `<button class="weekrow${id===2849?" cur":""}" data-open="t:${id}"><span class="d">${d}</span><i style="background:${CAT[t.cat].dot}"></i><span class="x">${esc(t.title)}</span><span class="m">${t.com} comments</span></button>`}).join("")}</div>`;
   },
-  sources:[{ref:"t:2849:fh13",cat:"Friday Humor",title:"Friday Humor, Week 13",score:.97,badge:"spost",sum:"Instructor's weekly prompt asking for funny examples of bad interface design; replies so far cover a parking-garage kiosk, a backwards thermostat dial and a 14-button microwave.",meta:"Helen Smith · Yesterday · "+byId[2849].com+" comments"}],
+  sources:[{ref:"t:2849:fh13",cat:"Friday Humor",title:"Friday Humor, Week 13",score:.97,badge:"spost",sum:"A TA's weekly prompt asking for funny examples of bad interface design; replies so far cover a parking-garage kiosk, a backwards thermostat dial and a 14-button microwave.",meta:"Helen Smith · Yesterday · "+byId[2849].com+" comments"}],
   after(){ state.showMore = true; revealInList(2849); openThread(2849, null, {back: state.paneRef && state.paneRef!=="t:2849" && state.paneRef!=="compose" ? state.paneRef : null}); },
-  follow:["materials","scope"]
+  follow:["materials","names"]
  },
  materials: {
   steps:[["Read your question <span class=\"tech\">text embedding</span>", 260],
@@ -2266,17 +2611,18 @@ const SCRIPTS = {
          ["Summarised each thread in a sentence or two <span class=\"tech\">RAG</span>", 280]],
   meta:"Looked through 1,164 threads · 5.2 s",
   answer(){
-    return `<p><b>Yes. Two classmates have shared Quiz 4 material, and course staff have approved both.</b></p>
+    return `<p><b>Yes. Two classmates have shared Quiz 4 material, and course staff have checked both</b>, so both are labelled ${statusTag("ok")}.</p>
      <ul>
-      <li><b>Study pack</b> by Anika Smith, in three parts:
+      <li>${statusTag("ok")} <b>Study pack</b> by Anika Smith, in three parts:
         <ol style="margin:4px 0 0;padding-left:18px">
           <li>lesson summaries for 3.7, 3.8 and 4.1 ${cite(1,"t:2847:sg1",byId[2847].title+" · #2847")}</li>
           <li>20 practice questions with an answer key ${cite(1,"t:2847:sg2",byId[2847].title+" · #2847")}</li>
           <li>a glossary of about 60 terms ${cite(1,"t:2847:sg3",byId[2847].title+" · #2847")}</li>
         </ol></li>
-      <li><b>Anki flashcard deck</b> by Ben Smith: one deck of about 120 cards covering the required readings for Lessons 3.7–4.1 ${cite(2,"t:2812:anki1",byId[2812].title+" · #2812")}.</li>
+      <li>${statusTag("ok")} <b>Anki flashcard deck</b> by Ben Smith: one deck of about 120 cards covering the required readings for Lessons 3.7–4.1 ${cite(2,"t:2812:anki1",byId[2812].title+" · #2812")}.</li>
      </ul>
-     <p>A third thread links a Notion page for the whole course, but its Unit 4 part is unfinished and nobody on staff has reviewed it ${cite(3,"t:2805:notion1",byId[2805].title+" · #2805")}.</p>`;
+     <p>${statusTag("no")} A third thread links a Notion page for the whole course, but its Unit 4 part is unfinished and nobody on staff has reviewed it ${cite(3,"t:2805:notion1",byId[2805].title+" · #2805")}.</p>
+     ${relHelpHTML()}`;
   },
   method:true,
   sources:[
@@ -2284,7 +2630,7 @@ const SCRIPTS = {
    {ref:"t:2812:anki1",cat:"Lectures",title:byId[2812].title,score:.88,badge:"ok",sum:"A ~120-card Anki deck covering the Lessons 3.7–4.1 readings; each card cites its page. A TA spot-checked 30 cards.",meta:"Ben Smith · Nov 12 · "+byId[2812].com+" comments · 15 ♥"},
    {ref:"t:2805:notion1",cat:"Class Discussion",title:byId[2805].title,score:.64,badge:"no",sum:"Whole-course notes in Notion. Units 1–3 are finished; Unit 4 is in progress and may be out of date.",meta:"Carla Smith · Nov 11 · "+byId[2805].com+" comments"}
   ],
-  follow:["scope","missed"]
+  follow:["names","missed"]
  },
  scope: {
   steps:[["This is a <b>course rule</b> question, so I checked official course pages before student posts", 280],
@@ -2318,7 +2664,7 @@ const SCRIPTS = {
     return `<p><b>Short answer: no, optional readings are not on the quiz.</b> The Syllabus says so ${cite(1,"d:syllabus:syl1","Syllabus: Quizzes")}.</p>
     <p><b>Yes, it was already asked, 3 times.</b> A TA answered it in one thread ${cite(2,"t:2783:opt1",byId[2783].title+" · #2783")}; the other two never got a staff answer.</p>
     <div class="cluster">${clusterSVG()}</div>
-    ${[[2783,"staff","t:2783:opt1"],[2799,"no","t:2799"],[2826,"none","t:2826"]].map(([id,k,ref])=>{const t=byId[id];return `<button class="crow2" data-open="${ref}" data-cl="${id}">${statusTag(k)}${state.linked&&id!==2783?'<span class="stag course lk">Linked</span>':""}<span class="x">${esc(t.title)}</span><span class="m">${esc(t.cat)} · ${esc(t.age)}</span></button>`}).join("")}
+    ${[[2783,"staff","t:2783:opt1"],[2799,"no","t:2799"],[2826,"none","t:2826"]].map(([id,k,ref])=>{const t=byId[id];return `<button class="crow2" data-open="${ref}" data-cl="${id}">${statusTag(k)}${state.linked&&id!==2783?'<span class="stag crs lk">Linked</span>':""}<span class="x">${esc(t.title)}</span><span class="m">${esc(t.cat)} · ${esc(t.age)}</span></button>`}).join("")}
     <div class="cl-act"><button data-act="link">${state.linked?"✓ Linked to the staff answer · Undo":"Link to the staff answer"}</button><button data-act="notify">${state.notified?"✓ Selma &amp; Diego pointed to it · Undo":"Point the other askers to it"}</button></div>`;
   },
   collapse:true,
@@ -2326,9 +2672,9 @@ const SCRIPTS = {
    {ref:"d:syllabus:syl1",course:true,title:"Syllabus: Quizzes",score:.88,badge:"course",sum:"States that each quiz covers only the required readings on its quiz page; optional readings are never quizzed.",meta:"Canvas › Syllabus · updated Aug 17"},
    {ref:"t:2783:opt1",cat:"Lectures",title:"Optional reading for Lesson 3.8: needed for the quiz?",score:.93,badge:"staff",sum:"Student asks if the long optional 3.8 reading is quizzed. A TA answers: only required readings are ever quizzed.",meta:"Harriet Smith · Nov 6 · endorsed TA answer"},
    {ref:"t:2799",cat:"Quiz",title:"Do the optional readings show up on quizzes?",score:.90,badge:"no",sum:"Same question; one student guesses \"only required\" but isn't sure. No staff reply.",meta:"Diego Smith · Nov 10"},
-   {ref:"t:2826",cat:"Class Discussion",title:"Quiz 4: do the optional readings count?",score:.89,badge:"no",sum:"Same question asked again this week, specifically for Quiz 4. No replies yet.",meta:"Selma Smith · 2d · 0 replies"}
+   {ref:"t:2826",cat:"Class Discussion",title:"Quiz 4: do the optional readings count?",score:.89,badge:"none",sum:"Same question asked again this week, specifically for Quiz 4. No replies yet.",meta:"Selma Smith · 2d · 0 replies"}
   ],
-  follow:["scope","missed"]
+  follow:["materials","missed"]
  },
  curve: {
   steps:[["This is a <b>grading rule</b> question, so I checked official course pages first", 280],
@@ -2337,7 +2683,7 @@ const SCRIPTS = {
   meta:"Checked 3 course pages and 1,164 threads · 4.1 s",
   answer(){
     return `<div class="origin warn">⚠<span><b>No official answer.</b> No course page or staff reply says whether Quiz 4 will be curved, so I won't guess.</span></div>
-    <div class="unverified"><div class="uh">UNVERIFIED · STUDENTS ONLY</div><p>One classmate wrote that someone who took the course last year saw no curve, "but I'm not sure that's still true." ${cite(1,"t:2830:curve1",byId[2830].title+" · #2830")}</p></div>
+    <div class="unverified"><div class="uh">${statusTag("no")}</div><p>One classmate wrote that someone who took the course last year saw no curve, "but I'm not sure that's still true." ${cite(1,"t:2830:curve1",byId[2830].title+" · #2830")}</p></div>
     <p>The Syllabus covers quiz rules but says nothing about curving ${cite(2,"d:syllabus:syl2","Syllabus: Quizzes")}.</p>
     <div class="cl-act"><button data-act="draft" data-q="Will Quiz 4 be curved?" data-cat="Quiz">Ask staff (draft a question)</button></div>`;
   },
@@ -2345,17 +2691,75 @@ const SCRIPTS = {
    {ref:"t:2830:curve1",cat:"Class Discussion",title:byId[2830].title,score:.84,badge:"no",sum:"A student asks whether quizzes are curved; a classmate guesses there was no curve last year but isn't sure. No staff reply.",meta:"Wendell Smith · 3d · 2 replies"},
    {ref:"d:syllabus:syl2",course:true,title:"Syllabus: Quizzes",score:.62,badge:"course",sum:"Quiz rules: required readings only, open notes, one attempt. Nothing about curving.",meta:"Canvas › Syllabus · updated Aug 17"}
   ],
-  follow:["scope","materials"]
+  follow:["materials","names"]
  },
+ names: {
+  steps:[["Recognised <b>John Smith</b> as a person, not as words to search for <span class=\"tech\">entity recognition</span>", 260],
+         ["Matched him to the course staff list: <b>John Smith is the course instructor</b>", 280],
+         ["Collected his <b>"+JOHN.length+" posts and replies</b> across 1,164 threads, newest first, and summarised each", 300]],
+  meta:"Found "+JOHN.length+" posts and replies by John Smith · 3.8 s",
+  answer(){
+    return `<div class="person">${avatar({name:"John Smith"})}<div><div class="pn">John Smith <span class="staff">STAFF</span></div><div class="pr">Course instructor, CS6750 · ${JOHN.length} posts and replies</div></div></div>
+     <p>I read <b>“John Smith”</b> as a name and matched it to the course staff list, so posts that only mention “John” or other Smiths are left out. Here is what he posted, newest first:</p>
+     ${JOHN.map(j=>{ const t=byId[j.id]; return `<button class="prow" data-open="${j.ref}"><div class="a">${statusTag("staff")}<span class="k">${j.kind.toUpperCase()}</span><span class="x">${esc(t.title)}</span><span class="m">#${t.id} · ${esc(j.age)}</span></div><div class="b"><span class="ai">AI SUMMARY</span>${esc(j.sum)}</div></button>`; }).join("")}
+     <p>All ${JOHN.filter(j=>j.kind==="Post").length} of his posts are announcements; his ${JOHN.filter(j=>j.kind==="Reply").length} replies are in the final report, Quiz 4 and course calendar threads. His newest post is about the final team report ${cite(1,"t:2839:jr1",byId[2839].title+" · #2839")}.</p>`;
+  },
+  collapse:true,
+  sources:[
+   {ref:"t:2839:jr1",cat:"Announcements",title:byId[2839].title,score:.97,badge:"spost",sum:"The instructor's announcement of the final team report: at most 12 pages, due Sunday, December 13, 11:59 pm AoE.",meta:"John Smith · 2d · instructor"},
+   {ref:"t:2836:pr1",cat:"Announcements",title:byId[2836].title,score:.95,badge:"spost",sum:"Anonymised sample peer-review comments, showing vague versus specific, actionable feedback.",meta:"John Smith · 3d · instructor"},
+   {ref:"t:2801:jq4",cat:"Quiz",title:byId[2801].title,score:.9,badge:"staff",sum:"His reply: he'll announce when the Quiz 4 window opens; exact times are on the Quiz 4 page.",meta:"John Smith · 1d · reply"}
+  ],
+  follow:["materials","missed"]
+ },
+ shot: {
+  steps:[["Read the reply by <b>Rufus Smith</b> in #2852 and the image attached to it", 240],
+         ["Read the text in the screenshot <span class=\"tech\">OCR</span>", 300],
+         ["Compared it with the official <b>Final Report</b> page on Canvas and John Smith's announcement (#2839)", 300]],
+  meta:"Read 1 screenshot, checked 1 course page and 1 staff post · 4.4 s",
+  answer(){
+    return `<div class="origin warn">⚠<span><b>No, this screenshot doesn't match the official assignment page.</b> The due date and the page limit are both different.</span></div>
+     <div class="ocr"><div class="oh">TEXT FOUND IN SCREENSHOT</div><p>“Team Project: Final Report · Due Thu Dec 10 by 11:59pm · Points 150 · Submit one PDF per team. Your report may be at most 20 pages, including appendices.”</p></div>
+     <table class="cmp"><tr><th></th><th>Screenshot ${statusTag("no")}</th><th>Canvas page ${statusTag("course")}</th></tr>
+      <tr><td>Due</td><td class="bad">Thu, Dec 10, 11:59 pm</td><td class="good">Sun, Dec 13, 11:59 pm AoE ${cite(1,"d:teamreport:tr1","Team Project: Final Report (Canvas)")}</td></tr>
+      <tr><td>Length</td><td class="bad">20 pages, including appendices</td><td class="good">12 pages; references and appendices don't count ${cite(1,"d:teamreport:tr2","Team Project: Final Report (Canvas)")}</td></tr></table>
+     <p>The instructor, John Smith, posted the same rules as the Canvas page ${cite(2,"t:2839:jr1",byId[2839].title+" · #2839")}. The screenshot is probably of an older draft, so go by the Canvas page. Nobody on staff has replied in #2852 yet ${cite(3,"t:2852:c2852-1",byId[2852].title+" · #2852")}.</p>
+     ${relHelpHTML()}`;
+  },
+  sources:[
+   {ref:"d:teamreport:tr2",course:true,title:"Team Project: Final Report",score:.96,badge:"course",sum:"Official assignment page: one PDF per team, at most 12 pages (references and appendices excluded), due Sunday, December 13, 11:59 pm AoE.",meta:"Canvas › Assignments · updated Nov 19"},
+   {ref:"t:2839:jr1",cat:"Announcements",title:byId[2839].title,score:.92,badge:"spost",sum:"The instructor's announcement repeats the Canvas rules: 12 pages, due Sunday, December 13.",meta:"John Smith · 2d · instructor"},
+   {ref:"t:2852:c2852-1",cat:"Team Project",title:byId[2852].title,score:.88,badge:"no",sum:"The reply you attached: a screenshot saying 20 pages including appendices, due Thursday, December 10. No staff reply in the thread.",meta:"Rufus Smith · 2h · reply you attached"}
+  ],
+  follow:["names","materials"]
+ },
+ /* Generic "Ask Ed about this" answer for any post or reply: short summary + its reliability label + staff replies in the same thread. */
+ ctx: { build(x){
+   const t = x.t, sum = firstSentence(plain(x.text)), ref = `t:${t.id}${x.pid?":"+x.pid:""}`;
+   const all = []; (t.comments||[]).forEach(c => [c, ...(c.kids||[])].forEach(k => { if(k.cid!==x.ref && (k.by.staff || k.endorsed)) all.push(k); }));
+   const o = all[0], c = (STATUS[x.rel]||STATUS.post)[0];
+   const why = {stf:"Course staff wrote it, so you can rely on it.", ok:"A student wrote it and course staff endorsed it, so it has been checked.", no:"Only students have weighed in and no staff member has checked it. Treat it as a tip, not an official answer.", none:"Nobody has replied yet."}[c] || "";
+   const srcs = [{ref, cat:t.cat, title:t.title, score:.99, badge:x.rel, sum:esc(sum), meta:`${x.name} · ${x.age} · ${x.kind.toLowerCase()} you attached`}];
+   if(o) srcs.push({ref:`t:${t.id}:${o.pid}`, cat:t.cat, title:t.title, score:.9, badge:relOfComment(o), sum:esc(firstSentence(plain(o.text))), meta:`${o.by.name} · ${o.age} · ${o.by.staff?"staff reply":"endorsed reply"}`});
+   return {
+    steps:[[`Read the ${x.kind.toLowerCase()} by <b>${esc(x.name)}</b> in #${t.id}`, 220], ["Checked who wrote it and whether staff endorsed it", 240], [`Looked for staff replies in the rest of #${t.id}`, 240]],
+    meta:`Read 1 ${x.kind.toLowerCase()} and its thread · 2.6 s`,
+    answer(){ return `<p><b>In short:</b> ${esc(sum)} ${cite(1, ref, t.title+" · #"+t.id)}</p>
+      <p><b>How reliable:</b> ${statusBadge(x.rel)} ${why}</p>
+      <p>${o ? `${o.by.staff?"Staff also replied":"A staff-endorsed reply"} in this thread (${esc(o.by.name)}): “${esc(firstSentence(plain(o.text)))}” ${cite(2, `t:${t.id}:${o.pid}`, t.title+" · #"+t.id)}` : c==="stf" ? "" : `No staff member has replied in #${t.id} yet.`}</p>
+      ${relHelpHTML()}`; },
+    sources:srcs,
+    follow:["materials","names"] };
+ } },
  missed: {
   steps:[["Your last visit was <b>Fri, Nov 20, 6:00 pm</b>", 200],
-         ["Read the <b>18 new posts and replies</b> since then in categories you follow", 300],
+         ["Read the new posts and replies since then in categories you follow", 300],  // count filled in below (AWAY_N)
          ["Summarised them: things for you first, then answers, then requests <span class=\"tech\">summarisation</span>", 280]],
-  meta:"Summarised 18 new posts · 3.7 s",
+  meta:"",
   answer(){ return `<div class="ranges">${RANGES.map((r,i)=>`<button data-range="${i}" class="${i===0?"on":""}">${r.l}</button>`).join("")}</div><div class="digest">${digestHTML(0)}</div>
     <div class="dg-foot"><button data-act="markread">Mark these as read</button><span style="color:#999">·</span><button data-act="daily">${state.daily?"✓ Daily summary on · Turn off":"Get this every morning"}</button></div>`; },
   sources:[],
-  follow:["materials","scope"]
+  follow:["materials","names"]
  }
 };
 /* Quiz 4 closes Sun Dec 6, 11:59 pm AoE (UTC-12) = Mon Dec 7, 11:59 UTC. Shown in the viewer's real time zone. */
@@ -2369,17 +2773,35 @@ function tzHTML(which){
 }
 const RANGES = [{l:"Since last visit",h:26},{l:"Last 3 days",h:72},{l:"Last 7 days",h:170}];
 const DIGEST = [
- {h:16, g:"For you", e:"📚", s:"ok", ref:"t:2847:sg2", html:`<b>Anika Smith shared a Quiz 4 study pack</b> ("Sharing my notes before the last quiz"): summaries, 20 practice questions and a glossary. The instructor checked and endorsed it.`},
+ {h:16, g:"For you", e:"📚", s:"ok", ref:"t:2847:sg2", html:`<b>Anika Smith shared a Quiz 4 study pack</b> ("Sharing my notes before the last quiz"): summaries, 20 practice questions and a glossary. A TA checked and endorsed it.`},
+ {h:3,  g:"Classmates need help", e:"🙋", s:"no", ref:"t:2852", html:`<b>Lena Smith asked for the final report's page limit and due date.</b> A classmate replied with a screenshot of the prompt.`},
  {h:2,  g:"For you", e:"✅", s:"no", ref:"t:2850:pdf1", html:`<b>Solved:</b> figures jumping pages when exporting Word to PDF. Fix: set images to "In line with text" and use Export, not Print to PDF.`},
- {h:20, g:"Answered", e:"💬", s:"staff", ref:"t:2842:app1", html:`<b>Staff answer:</b> appendices don't count toward the team-report page limit, but graders don't have to read them.`},
+ {h:20, g:"Answered", e:"💬", s:"staff", ref:"t:2842:app1", html:`<b>Staff replied:</b> appendices don't count toward the team-report page limit, but graders don't have to read them.`},
  {h:24, g:"Answered", e:"😄", s:"spost", ref:"t:2849:fh13", html:`<b>Friday Humor, Week 13</b> is up with 6 replies (a parking-garage kiosk, a backwards thermostat…).`},
  {h:22, g:"Classmates need help", e:"🙋", s:"post", ref:"t:2851", html:`<b>Team Lantern needs testers</b> for a 15-min prototype session. Two more teams posted 5-min surveys.`},
  {h:48, g:"Unanswered", e:"❓", s:"none", ref:"t:2826", html:`<b>"Quiz 4: do the optional readings count?"</b> has no reply yet. It's a duplicate of a question staff already answered.`},
+ {h:48, g:"For you", e:"📣", s:"spost", ref:"t:2839:jr1", html:`<b>John Smith (instructor) posted the final team report instructions</b> on Canvas.`},
  {h:48, g:"Answered", e:"🤖", s:"spost", ref:"t:2845", html:`<b>Thursday Applications</b> asks where AI assistants made a task easier or harder.`},
- {h:72, g:"For you", e:"📝", s:"spost", ref:"t:2836", html:`<b>Marcus Smith posted sample peer-review comments</b> showing what useful feedback looks like.`},
+ {h:72, g:"For you", e:"📝", s:"spost", ref:"t:2836", html:`<b>John Smith (instructor) posted sample peer-review comments</b> showing what useful feedback looks like.`},
  {h:144,g:"For you", e:"📌", s:"spost", ref:"t:2801", html:`<b>Quiz 4 Megathread</b> opened. Staff point to the Quiz 4 page for scope and timing.`}
 ];
-DIGEST.filter(d=>d.h<=26).forEach(d=>{ const id=+d.ref.split(":")[1]; if(!MISSED_IDS.includes(id)) MISSED_IDS.push(id); });
+/* Ages come from the data, so the digest, home card, list and thread always agree: a row pointing at a reply uses the reply's age, otherwise the thread's. */
+function ageH(a){ const m = String(a).match(/^(\d+)([hd])$/); return m ? +m[1]*(m[2]==="d"?24:1) : 9999; }
+function refAgeH(ref){ const [, id, pid] = ref.split(":"); const t = byId[+id]; if(!t) return 9999;
+  const c = pid && Object.values(CMT).find(x=>x.t.id===t.id && x.c.pid===pid); return ageH(c ? c.c.age : t.age); }
+DIGEST.forEach(d=>{ const h = refAgeH(d.ref); if(h<9999) d.h = h; });
+/* "While you were away" = since Fri 6:00 pm = the digest's "Since last visit" range (AWAY_H hours). */
+const AWAY_H = RANGES[0].h;
+DIGEST.filter(d=>d.h<=AWAY_H).forEach(d=>{ const id=+d.ref.split(":")[1]; if(!MISSED_IDS.includes(id)) MISSED_IDS.push(id); });
+/* Plain-Ed route of the "missed" task: threads that arrived (or got the digest's new reply) while away, minus threads that belong to other tasks
+   (study material, screenshot, John Smith's threads) and threads the participant wrote or commented in (activity task). */
+const AWAY_IDS = THREADS.filter(t => (ageH(t.age)<=AWAY_H || MISSED_IDS.includes(t.id))
+  && ![2847, 2812, 2852, 2839].includes(t.id) && !JOHN_IDS.includes(t.id)
+  && !t.by.you && !(t.comments||[]).some(c=>[c, ...(c.kids||[])].some(k=>k.by.you))).map(t=>t.id);
+/* New posts + replies since the last visit (for the summary's steps line). */
+const AWAY_N = THREADS.filter(t=>ageH(t.age)<=AWAY_H).length + THREADS.reduce((n,t)=>n+(t.comments||[]).reduce((m,c)=>m+[c, ...(c.kids||[])].filter(k=>ageH(k.age)<=AWAY_H).length,0),0);
+SCRIPTS.missed.steps[1][0] = `Read the <b>${AWAY_N} new posts and replies</b> since then in categories you follow`;
+SCRIPTS.missed.meta = `Summarised ${AWAY_N} new posts and replies · 3.7 s`;
 const GORDER = ["For you","Answered","Classmates need help","Unanswered"];
 function digestHTML(ri){
   const max = RANGES[ri].h, items = DIGEST.filter(d=>d.h<=max);
@@ -2392,9 +2814,9 @@ function clusterSVG(){
   const line=(x,y,dash)=>`<line x1="190" y1="88" x2="${x}" y2="${y}" stroke="#c9b8e6" stroke-width="1.5" ${dash?'stroke-dasharray="4 3"':""}/>`;
   return `<svg viewBox="0 0 380 176" role="img" aria-label="Cluster of three threads and the syllabus around one question">
     ${line(78,30)}${line(302,30,1)}${line(78,146)}${line(302,146)}
-    ${node(78,30,138,"t:2783:opt1","#e7f6ec","#9fd5b2","#2783 ✓ Staff answer","Lectures · Nov 6")}
-    ${node(302,30,138,"d:syllabus:syl1","#eef5ff","#b9d1f5","Syllabus › Quizzes","official course page")}
-    ${node(78,146,138,"t:2799","#fff4e0","#f0cf95","#2799 Students only","Quiz · Nov 10")}
+    ${node(78,30,138,"t:2783:opt1","#e7f6ec","#9fd5b2","#2783 Staff","Lectures · Nov 6")}
+    ${node(302,30,138,"d:syllabus:syl1","#eef5ff","#b9d1f5","Syllabus › Quizzes","Official course page")}
+    ${node(78,146,138,"t:2799","#fff4e0","#f0cf95","#2799 Student","Quiz · Nov 10")}
     ${node(302,146,138,"t:2826","#fdecec","#f2b8b5","#2826 Unanswered","Class Discussion · 2d")}
     <g><rect x="112" y="68" width="156" height="40" rx="20" fill="#50288c"/><text x="190" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">"Are optional readings</text><text x="190" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">on the quiz?"</text></g>
   </svg>`;
@@ -2425,7 +2847,7 @@ $("#chatScroll").addEventListener("click", e => {
   if(act==="link"){
     state.linked = !state.linked;
     a.textContent = state.linked ? "✓ Linked to the staff answer · Undo" : "Link to the staff answer";
-    box.querySelectorAll('.crow2[data-cl="2799"], .crow2[data-cl="2826"]').forEach(row=>{ const lk=row.querySelector(".lk"); if(state.linked && !lk) row.querySelector(".stag").insertAdjacentHTML("afterend",'<span class="stag course lk">Linked</span>'); if(!state.linked && lk) lk.remove(); });
+    box.querySelectorAll('.crow2[data-cl="2799"], .crow2[data-cl="2826"]').forEach(row=>{ const lk=row.querySelector(".lk"); if(state.linked && !lk) row.querySelector(".stag").insertAdjacentHTML("afterend",'<span class="stag crs lk">Linked</span>'); if(!state.linked && lk) lk.remove(); });
     toast(state.linked ? "Linked: #2799 and #2826 now show the staff answer from #2783. Open one to see it." : "Link removed.");
     if(state.open===2799 || state.open===2826) openThread(state.open); return;
   }
@@ -2440,10 +2862,14 @@ $("#chatScroll").addEventListener("click", e => {
 
 /* Routing typed questions to the scripted answers (with a small alias/typo table). Other quiz numbers are not scripted. */
 function normQ(text){ return text.toLowerCase().replace(/[’`]/g,"'").replace(/quizz+/g,"quiz").replace(/qiuz|quzi/g,"quiz").replace(/\bq\s?(\d)\b/g,"quiz $1").replace(/\bquiz(\d)\b/g,"quiz $1").replace(/\bweeks\b/g,"week").replace(/\s+/g," ").trim(); }
-function route(text){
+/* Scripts no longer in the study (cluster, scope, curve, weekly) stay in code but are never routed to: such questions get the "closest threads" fallback. */
+const RETIRED = ["cluster","scope","curve","weekly"];
+function route(text){ const k = route0(text); return RETIRED.includes(k) ? null : k; }
+function route0(text){
   const t = normQ(text);
   const qn = t.match(/\bquiz (\d)\b/); if(qn && qn[1]!=="4") return null;
   if(/curve|curved|curving|scaled|scaling/.test(t)) return "curve";
+  if(/\bjohn\b|jhon|instructor|professor|\bprof\b|posted by|posts by|who posted/.test(t)) return "names";
   if(/miss|catch ?up|since (my )?last|what('?s| is) new|digest|updates/.test(t)) return "missed";
   if(/optional|extra reading|already asked|duplicate|same question|similar|related questions?|cluster/.test(t)) return "cluster";
   if(/scope|cover|syllab|topics?|what('?s| is) on|format|when is|deadline|readings? (for|on)|due|how many questions|window/.test(t) && /quiz|exam|test/.test(t)) return "scope";
@@ -2453,44 +2879,51 @@ function route(text){
   if(/scope|cover|quiz 4/.test(t)) return "scope";
   return null;
 }
-const NEIGH = {weekly:["missed"], materials:["scope","cluster"], scope:["materials","cluster"], cluster:["scope"], missed:["weekly"], curve:["scope"]};
+const NEIGH = {materials:["names","missed"], missed:["materials"], names:["materials"]};
 
 // Slows the "Searching…" steps so participants can read them (1 = original speed). "Show answer now" skips the wait.
 const STEP_PACE = 3.9;
 function wait(ms){ return new Promise(res => { if(state.fast) return res(); const t = setTimeout(res, ms); state.wake = () => { clearTimeout(t); res(); }; }); }
 // Stop an answer that is still "searching" (Stop button, navigating away, reset or asking something else).
-function cancelRun(){
+// Switching away drops the unfinished question and its answer (no dead "Stopped" bubbles pile up); the Stop button leaves one tidy line.
+function cancelRun(byStop){
   state.gen++;
   if(state.wake){ const w = state.wake; state.wake = null; w(); }
+  const m = state.runMsg; state.runMsg = null;
   if(!state.busy) return;
   state.busy = false;
-  document.querySelectorAll("#chatScroll .skip").forEach(x=>x.remove());
-  document.querySelectorAll("#chatScroll .steps").forEach(st=>{
-    if(st.querySelector(".steps-t .spin")){ st.classList.remove("open"); st.querySelector(".steps-t").innerHTML = `<span>Stopped</span><span class="sp"></span>${ICON.chev}`; st.querySelectorAll("li:not(.done)").forEach(li=>li.remove()); }
-  });
+  if(m && m.isConnected){
+    if(byStop){ [...m.children].forEach(x=>{ if(!x.classList.contains("a-head")) x.remove(); }); m.querySelectorAll(".skip").forEach(x=>x.remove()); m.insertAdjacentHTML("beforeend", `<div class="ans"><p style="color:#888">Stopped. Pick a question to ask again.</p></div>`); }
+    else { const u = m.previousElementSibling; if(u && u.classList.contains("msg-u")) u.remove(); m.remove(); }
+  }
   updateSend();
 }
-function chipsHTML(keys){ return keys.map(k=>{ const s=SUGG.find(x=>x.k===k); return `<button data-k="${k}">${esc(s.q)}</button>`; }).join(""); }
-async function ask(text, key){
+function chipsHTML(keys){ return keys.map(k=>{ const s=SUGG.find(x=>x.k===k); return `<button data-k="${k}">${esc(s.chip||s.q)}</button>`; }).join(""); }
+/* Typo forgiveness: known misspellings are corrected and shown ("Showing results for: …"). */
+const TYPOS = {matrial:"material", materail:"material", meterial:"material", quizz:"Quiz", qiuz:"Quiz", quzi:"Quiz", studdy:"study", jhon:"John", smtih:"Smith", asignment:"assignment", screnshot:"screenshot"};
+function typoFix(text){ const fixes = []; const html = esc(text).replace(/[A-Za-z]+/g, w => { const f = TYPOS[w.toLowerCase()]; if(!f) return w; fixes.push([w,f]); return `<mark class="fixw">${f}</mark>`; }); return {html, fixes}; }
+async function ask(text, key, ctx){
   if(!text) return;
   cancelRun(); const gen = state.gen;
   const typed = !key;
   state.busy = true; state.fast = false; updateSend();
   key = key || route(text);
   state.lastKey = key; if(key) state.asked.add(key);
-  log("ask",{q:text, routed:key||"none", typed});
+  log("ask",{q:text, routed:key||"none", typed, ctx:ctx?ctx.ref:null});
   const sc = $("#chatScroll");
   if(state.view==="home"){ sc.innerHTML = ""; state.view = "chat"; state.cur = null; }
-  sc.insertAdjacentHTML("beforeend", `<div class="msg-u"><div>${esc(text)}</div></div>`);
+  sc.insertAdjacentHTML("beforeend", ctx
+    ? `<div class="msg-u has-ctx"><button class="uctx" data-open="t:${ctx.t.id}:${ctx.pid}" title="Open the attached ${ctx.kind.toLowerCase()}">${ctx.shot?thumbHTML():""}${ctxLabel(ctx)}</button><div>${esc(text)}</div></div>`
+    : `<div class="msg-u"><div>${esc(text)}</div></div>`);
   setHeader();
-  const m = document.createElement("div"); m.className = "msg-a";
+  const m = document.createElement("div"); m.className = "msg-a"; m.dataset.k = key || "fallback"; state.runMsg = m;
   m.innerHTML = `<div class="a-head"><span class="lg">${ICON.spark}</span>Ask Ed<span class="sp"></span></div>`;
   sc.appendChild(m); sc.scrollTop = sc.scrollHeight;
   const finish = () => { sc.scrollTop = sc.scrollHeight; state.busy = false; updateSend(); };
 
   if(key==="clarify"){
     await wait(500); if(gen!==state.gen) return;
-    m.insertAdjacentHTML("beforeend", `<div class="ans fade"><p>“${esc(text)}” could mean a few things. Which one do you want?</p></div><div class="follow">${chipsHTML(["scope","materials","cluster"])}</div>`);
+    m.insertAdjacentHTML("beforeend", `<div class="ans fade"><p>“${esc(text)}” could mean a few things. Which one do you want?</p></div><div class="follow">${chipsHTML(["materials","names","missed"])}</div>`);
     finish(); return;
   }
   if(!key){
@@ -2501,16 +2934,18 @@ async function ask(text, key){
         ? `<p>I can't answer this reliably, and I won't guess. <b>These threads look closest:</b></p>${hits.map(({t})=>{ const r=itemStatus(t); return `<button class="crow2" data-open="t:${t.id}">${statusTag(r.k)}<span class="x">${esc(t.title)}</span><span class="m">${esc(t.cat)} · ${esc(t.age)}</span></button>`; }).join("")}`
         : `<p><b>No staff-confirmed answer found</b>, and no thread looks close enough. I won't guess.</p>`}
       <div class="cl-act"><button data-act="draft" data-q="${esc(text)}">Draft a new question</button></div></div>
-      ${STUDY ? `<div class="hints">Tip: name the quiz, assignment or topic you mean.</div>` : `<div class="follow">${chipsHTML(SUGG.filter(s=>s.k!=="curve").map(s=>s.k))}</div>`}`);
+      ${STUDY ? `<div class="hints">Tip: name the quiz, assignment or topic you mean.</div>` : `<div class="follow">${chipsHTML(["materials","names","missed"])}</div>`}`);
     finish(); return;
   }
-  const S = SCRIPTS[key];
+  let S = SCRIPTS[key]; if(S.build) S = S.build(ctx);
+  const tf = typoFix(text);
+  const stepList = tf.fixes.length ? [[`Fixed ${tf.fixes.length} typo${tf.fixes.length>1?"s":""} in your question: ${tf.fixes.map(([a,b])=>`<s>${esc(a)}</s> → <b>${esc(b)}</b>`).join(", ")} <span class="tech">spell correction</span>`, 260], ...S.steps] : S.steps;
   m.querySelector(".a-head").insertAdjacentHTML("beforeend", `<button class="skip" data-skip>Show answer now ›</button>`);
   const steps = document.createElement("div"); steps.className = "steps open";
   steps.innerHTML = `<button class="steps-t"><span class="spin"></span><span>Searching…</span><span class="sp"></span>${ICON.chev}</button><ul></ul>`;
   m.appendChild(steps);
   const ul = steps.querySelector("ul");
-  for(const [label, ms] of S.steps){
+  for(const [label, ms] of stepList){
     const li = document.createElement("li"); li.innerHTML = `<span class="st"><span class="spin"></span></span><span>${label}</span>`;
     ul.appendChild(li); sc.scrollTop = sc.scrollHeight;
     await wait(ms * STEP_PACE); if(gen!==state.gen) return;
@@ -2522,13 +2957,14 @@ async function ask(text, key){
   steps.querySelector(".steps-t").innerHTML = `<span style="color:var(--green)">${ICON.check}</span><span>${S.meta}</span><span class="sp"></span>${ICON.chev}`;
 
   const sg = SUGG.find(x=>x.k===key);
-  const interp = typed && sg ? `<div class="interp">Showing answer for: <b>${esc(sg.q)}</b>${(NEIGH[key]||[]).length?` · Did you mean ${chipsHTML(NEIGH[key])}`:""}</div>` : "";
+  const interp = tf.fixes.length ? `<div class="interp typo">Showing results for: <b>${tf.html}</b><span class="was">You typed ${tf.fixes.map(([a])=>`“<s>${esc(a)}</s>”`).join(" and ")}. Ed corrected ${tf.fixes.length>1?"them":"it"} before searching.</span></div>`
+    : typed && sg ? `<div class="interp">Showing answer for: <b>${esc(sg.chip||sg.q)}</b>${(NEIGH[key]||[]).length?` · Did you mean ${chipsHTML(NEIGH[key])}`:""}</div>` : "";
   const ans = document.createElement("div"); ans.className = "ans fade"; ans.innerHTML = interp + S.answer();
   m.appendChild(ans);
   const cards = S.sources.map((s,i)=>srcCard(i+1,s)).join("");
   const src = document.createElement("div"); src.className = "fade"; src.style.animationDelay = ".15s";
   src.innerHTML = (S.sources.length?`<div class="src-h">SOURCES · ${S.sources.length}<span class="sp"></span>${S.sources.length>1?`<span style="font-weight:400;letter-spacing:0;color:#999">ranked by relevance</span>`:""}</div>
-    ${S.method?`<div class="method">${ICON.spark}<span>Ranked with embeddings and retrieval-augmented generation (RAG). Summaries are AI-generated; the approval badge comes from course staff.</span></div>`:""}
+    ${S.method?`<div class="method">${ICON.spark}<span>Ranked with embeddings and retrieval-augmented generation (RAG). Summaries are AI-generated; the labels (Staff, Confirmed, Student) come from who wrote or endorsed each post, not from the AI.</span></div>`:""}
     ${S.collapse?`<details class="srcd"><summary>Show source details (${S.sources.length})</summary>${cards}</details>`:cards}`:"") + `
     <div class="fb"><button class="ib" data-fb="up" title="Helpful" aria-label="Helpful">${ICON.up}</button><button class="ib" data-fb="down" title="Not helpful" aria-label="Not helpful">${ICON.down}</button><button class="ib" data-copy title="Copy answer and sources" aria-label="Copy answer and sources">${ICON.copy}</button></div>
     <div class="follow">${chipsHTML(S.follow)}</div>`;
@@ -2542,7 +2978,9 @@ async function ask(text, key){
   setTimeout(()=>{ const pv = m.previousElementSibling; if(m.isConnected && pv) pv.scrollIntoView({block:"start",behavior:"smooth"}); }, 60);
   if(S.after) S.after();
   if(key==="missed") doneTask("missed");
-  if(key==="materials" || key==="scope") doneTask("quiz");
+  // the names / screenshot answers unlock the Ask Ed routes of the "instructor" / "screenshot" tasks (ticked in checkTasks when a source opens)
+  if(key==="names") state.namesShown = true;
+  if(key==="shot") state.shotShown = true;
   state.busy = false; updateSend();
 }
 
@@ -2633,17 +3071,45 @@ $("#dup").addEventListener("click", e => {
   hideDups();
   openSource("t:"+id+(id===2783?":opt1":""), null, "dup");
 });
-$("#send").addEventListener("click", () => { if(state.busy){ log("stop",{}); cancelRun(); } else send(); });
+$("#send").addEventListener("click", () => { if(state.busy){ log("stop",{}); cancelRun(true); } else send(); });
 /* Typing is off for the evaluation: the box only points people to the Try asking questions. */
 ci.addEventListener("click", () => {
   if(state.busy) return;
+  if(state.ctx){ document.querySelectorAll("#ctx .ctx-q button").forEach(b=>{ b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }); log("typing_blocked",{ctx:true}); return; }
   if(state.view!=="home") goHome();
   const t = $("#tryAsk"); if(t) t.scrollIntoView({block:"start", behavior:"smooth"});
   document.querySelectorAll("#chatScroll .sugg").forEach(b=>{ b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); });
   log("typing_blocked");
 });
 function send(){ const v = ci.value.trim(); if(!v) return; ci.value=""; hideDups(); updateSend(); ask(v); }
-$("#newChat").addEventListener("click", () => { goHome(); ci.focus(); });
+$("#newChat").addEventListener("click", () => { state.ctx = null; renderCtx(); goHome(); ci.focus(); });
+/* "Ask Ed about this": attach a post or reply to Ask Ed as context (like adding a file in an IDE chat). ref "p2852" = the post, "2852-1" = a reply. */
+const CI_PH = ci.placeholder;
+function ctxOf(ref){
+  if(ref[0]==="p"){ const t = byId[+ref.slice(1)]; if(!t) return null; const m = t.body.match(/id="pp-([\w-]+)"/);
+    return {ref, t, kind:"Post", name:t.by.name, text:t.body, rel:postRel(t), pid:m?m[1]:"", age:t.age, shot:null}; }
+  const x = CMT[ref]; if(!x) return null; const c = x.c;
+  return {ref, t:x.t, kind:"Reply", name:c.by.name, text:c.text, rel:relOfComment(c), pid:c.pid, age:c.age, shot:c.shot||null};
+}
+function ctxLabel(x){ return `📎 ${x.kind} by ${esc(x.name)} · #${x.t.id}`; }
+function ctxQs(x){ return x.shot ? ["Is this assignment prompt real?", "What does the screenshot say?"] : [`Summarise this ${x.kind.toLowerCase()}. Can I trust it?`]; }
+function renderCtx(){
+  const box = $("#ctx"), x = state.ctx;
+  if(!x){ box.hidden = true; box.innerHTML = ""; ci.placeholder = CI_PH; return; }
+  box.innerHTML = `<div class="ctx-chip">${x.shot?thumbHTML():""}<span class="cl">${ctxLabel(x)}</span>${statusTag(x.rel)}<button class="ctx-x" data-ctxx title="Remove" aria-label="Remove this context">×</button></div>
+    <div class="ctx-q"><span>Ask about it:</span>${ctxQs(x).map((q,i)=>`<button data-ctxq="${i}">${esc(q)}</button>`).join("")}</div>`;
+  box.hidden = false; ci.placeholder = `Pick a question about the attached ${x.kind.toLowerCase()} above.`;
+}
+function attachCtx(ref){
+  if(ASK_OFF) return; const x = ctxOf(ref); if(!x) return;
+  state.ctx = x; log("ctx_attach",{ref, thread:x.t.id, shot:!!x.shot});
+  openChat(); renderCtx();
+  const b = $("#ctx"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+}
+$("#ctx").addEventListener("click", e => {
+  if(e.target.closest("[data-ctxx]")){ state.ctx = null; renderCtx(); log("ctx_remove",{}); return; }
+  const q = e.target.closest("[data-ctxq]"); if(q && state.ctx){ const x = state.ctx; log("chip",{k:x.shot?"shot":"ctx"}); state.ctx = null; renderCtx(); ask(ctxQs(x)[+q.dataset.ctxq], x.shot?"shot":"ctx", x); }  // the attachment is used up by its question (it stays visible on the user's message)
+});
 $("#chatBack").addEventListener("click", goHome);
 $("#chatHome").addEventListener("click", () => { goHome(); ci.focus(); });
 
@@ -2657,7 +3123,7 @@ $("#rail").addEventListener("click", e => {
   const k = b.dataset.rail;
   openChat();
   if(k==="new"){ goHome(); ci.focus(); }
-  else if(k==="missed" || k==="cluster"){ goHome(); const sg = SUGG.find(x=>x.k===k); ask(sg.q, k); }
+  else if(k==="missed"){ goHome(); const sg = SUGG.find(x=>x.k===k); ask(sg.q, k); }
   else ci.focus();
 });
 document.addEventListener("keydown", e => { if(!ASK_OFF && (e.metaKey||e.ctrlKey) && (e.key==="i"||e.key==="I")){ e.preventDefault(); if($("#app").classList.contains("chat-off")) toggleChat(); else ci.focus(); } });
@@ -2676,38 +3142,51 @@ function doneTask(k){
   log("task_done",{task:k});
   const li = $(`#taskList li[data-t="${k}"]`); if(li) li.classList.add("done");
   $("#taskCt").textContent = state.tasks.size+"/"+TASK_N;
-  if(state.tasks.size===TASK_N || !$("#taskRes").hidden) showResult();
+  if(state.tasks.size===TASK_N || !$("#taskRes").hidden) showResult(true);
 }
 /* Result line participants paste into the survey: "4 of 5 done, 4:12" (time since load or last Reset) */
 function resultText(){
   const sec = Math.round((Date.now()-T0)/1000);
   return `${state.tasks.size} of ${TASK_N} done, ${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;
 }
-function showResult(){
+function showResult(auto){
   const r = resultText(); state.result = r;
-  $("#taskResTxt").textContent = r; $("#taskRes").hidden = false; $("#tasks").classList.remove("min");
+  $("#taskResTxt").textContent = r; $("#taskRes").hidden = false;
+  // On phones the floating card would cover the chat's chips and composer: a finished run only toasts there; Finish (a click) still expands it.
+  if(auto===true && $("#tasks").classList.contains("float") && window.innerWidth<=760){ if($("#tasks").classList.contains("min")) toast("All tasks done: "+r+". Open Your Tasks to copy it."); }
+  else $("#tasks").classList.remove("min");
   log("finished",{result:r});
 }
 function checkTasks(kind, id){
   if(kind==="d") state.seenDocs.add(id);
-  const S = state.seen, D = state.seenDocs;
-  // Quiz 4 question: opened a source behind a Quiz 4 answer (study threads or course pages); links in the "what you missed" summary don't count here
-  if(!state.viaMissed && ((kind==="t" && [2847,2812,2805].includes(id)) || (kind==="d" && ["quiz4","syllabus","schedule"].includes(id)))){ doneTask("quiz"); doneTask("source"); }
-  // what you missed: seeing the summary (Ask Ed) ticks it; without Ask Ed, opening 2 of the posts that came in while away
-  if(MISSED_IDS.filter(x=>S.has(x)).length>=2) doneTask("missed");
+  const S = state.seen, via = state.openVia || "", johnSearch = via==="list" && (/john/i.test(state.q) || state.author==="John Smith");
+  // materials: a staff-approved study source (#2847 study pack or #2812 Anki deck, both labelled Confirmed) opened by any route
+  if(kind==="t" && (id===2847 || id===2812)) doneTask("materials");
+  // instructor: one of John Smith's threads opened (a) after Ask Ed's names answer was shown, or (plain Ed) (b) from a list search for his name
+  // or (c) from the list filtered to his posts (clicking his name in a thread). Opening his threads for other tasks doesn't count.
+  if(kind==="t" && JOHN_IDS.includes(id) && (state.namesShown || johnSearch)) doneTask("instructor");
+  // screenshot: the official source (Final Report page or John's announcement #2839) opened after the screenshot thread #2852 (or Ed's screenshot answer) was seen;
+  // opening #2839 from the names answer, the missed summary or a John Smith search doesn't count (that's the instructor / missed task)
+  // links inside an Ask Ed answer only count from the screenshot / attached-context answers (not the names answer, the digest or other answers)
+  const fromOtherAnswer = state.srcAns!=null && !["shot","ctx"].includes(state.srcAns);
+  if(SHOT_OFFICIAL.includes(kind+":"+id) && (state.shotShown || state.shotThreadSeen) && !fromOtherAnswer && !["names-row","digest","home-missed"].includes(via) && !johnSearch) doneTask("screenshot");
+  // what you missed: seeing the summary (Ask Ed) ticks it; without Ask Ed, opening any 2 threads that came in since Fri 6:00 pm (AWAY_IDS: other tasks' threads excluded)
+  if(AWAY_IDS.filter(x=>S.has(x)).length>=2) doneTask("missed");
 }
-/* The task list lives in the sidebar; when the sidebar is hidden (narrow windows) it floats bottom-left. */
+/* The task list lives in the sidebar; when the sidebar is hidden (narrow windows) it floats bottom-left, and at <=760px it docks as a strip above the footer. */
 function placeTasks(){
   const side = $(".side"), tasks = $("#tasks");
   const hidden = getComputedStyle(side).display==="none";
   document.body.classList.toggle("tasks-float", hidden);
-  if(hidden && !tasks.classList.contains("float")){ document.body.appendChild(tasks); tasks.classList.add("float"); if(window.innerWidth<=760) tasks.classList.add("min"); }
+  if(hidden && !tasks.classList.contains("float")){ document.body.insertBefore(tasks, $(".proto")); tasks.classList.add("float"); if(window.innerWidth<=760) tasks.classList.add("min"); }
   else if(!hidden && tasks.classList.contains("float")){ side.insertBefore(tasks, $(".online")); tasks.classList.remove("float"); }
+  // phones: the chat fills the screen, so keep the floating card collapsed while it is open (it would cover the chips and composer)
+  if(tasks.classList.contains("float") && window.innerWidth<=760 && !$("#app").classList.contains("chat-off")) tasks.classList.add("min");
 }
 addEventListener("resize", placeTasks);
 $("#tasksToggle").addEventListener("click", () => $("#tasks").classList.toggle("min"));
 $("#hideTasks").addEventListener("click", () => $("#tasks").classList.add("min"));
-$("#finishTasks").addEventListener("click", showResult);
+$("#finishTasks").addEventListener("click", () => showResult());
 $("#copyRes").addEventListener("click", () => {
   const t = $("#taskRes").hidden ? resultText() : $("#taskResTxt").textContent;
   const ok = () => toast("Copied: "+t), fb = () => { const x=document.createElement("textarea"); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand("copy");}catch(e){} x.remove(); ok(); };
@@ -2717,8 +3196,12 @@ $("#reset").addEventListener("click", () => {
   state.tasks.clear(); document.querySelectorAll("#taskList li").forEach(l=>l.classList.remove("done")); $("#taskCt").textContent="0/"+TASK_N; $("#taskRes").hidden=true; state.result=null; hideDups();
   cancelRun();
   Object.assign(state, {cat:null, q:"", showMore:false, open:null, filter:null, ret:null, retDraft:null, paneRef:null, linked:false, notified:false, daily:false,
-    marked:[], draft:null, nudged:false, pseq:null, lastKey:null, pid:"", history:[], view:"home", cur:null});
-  [state.read, state.seen, state.seenDocs, state.asked, state.star, state.watch, state.liked].forEach(x=>x.clear());
+    marked:[], draft:null, nudged:false, pseq:null, lastKey:null, pid:"", history:[], view:"home", cur:null,
+    ctx:null, namesShown:false, shotShown:false, shotThreadSeen:false, openVia:null, fast:false, author:null, srcAns:null, viaMissed:false, dupIdx:-1});
+  $("#fmenu").hidden = true;
+  renderCtx();
+  [state.read, state.seen, state.seenDocs, state.asked, state.star, state.watch, state.liked, state.actRead].forEach(x=>x.clear());
+  seedLikes(); setAct(false); renderAct();
   $("#q").value=""; LOG = []; T0 = Date.now();
   renderCats(); renderList(); emptyPane(); welcome(); setHeader(); updateCounts();
   if(!ASK_OFF){ if(PANEL_CLOSED){ if(!$("#app").classList.contains("chat-off")) toggleChat(); } else openChat(); }
@@ -2732,7 +3215,7 @@ const INERT = [
   ['.hicon[title="Lessons"]', "Lessons holds the course videos. It isn't part of this prototype."],
   ['.hicon[title="Home"]', "Home lists all your Ed courses. It isn't part of this prototype."],
   ['.hicon[title="Notifications"]', "Notifications aren't part of this prototype."],
-  ['.avatar-me', "Your profile isn't part of this prototype."],
+  ['.avatar-me', "Your profile isn't part of this prototype. Your posts, replies and likes are under Your activity (the person icon)."],
   ['.course:not(.on)', "Other courses aren't part of this prototype."],
   ['.course.on', "You're in CS6750."],
   ['.online', "79 classmates are on Ed right now."],
@@ -2748,8 +3231,60 @@ document.addEventListener("click", e => {
   for(const [sel, msg] of INERT){ if(e.target.closest(sel)){ toast(msg); log("inert",{el:sel}); return; } }
 });
 
+/* ===================== YOUR ACTIVITY (migrated from Klea's dashboard: your posts, replies to your comments, your likes) ===================== */
+const LIKED0 = [2840, 2836, 2845];  // liked before the session, newest like first
+const LIKE_AGE = {2840:"1d", 2836:"2d", 2845:"2d"};
+/* t.likes already includes the participant's pre-session likes (LIKED0), so list and thread show the same number. */
+function likeN(t){ return t.likes - (LIKED0.includes(t.id)?1:0) + (state.liked.has(t.id)?1:0); }
+function seedLikes(){ [...LIKED0].reverse().forEach(id=>state.liked.add(id)); }
+const hrs = a => { const m = String(a).match(/^(\d+)([hd])$/); return m ? +m[1]*(m[2]==="d"?24:1) : 9999; };
+function actReplies(){
+  const out = []; THREADS.forEach(t => (t.comments||[]).forEach(c => { if(c.by.you) (c.kids||[]).forEach(k => out.push({t, r:k})); }));
+  return out.sort((a,b)=>hrs(a.r.age)-hrs(b.r.age));
+}
+const actUnread = () => actReplies().filter(x=>x.r.isNew && !state.actRead.has(x.r.cid)).length;
+function actBadge(){ const b = $("#actBtn"); if(!b) return; const n = actUnread(); let d = b.querySelector(".bd");
+  if(n){ if(!d){ b.insertAdjacentHTML("beforeend",'<span class="bd"></span>'); d = b.querySelector(".bd"); } d.textContent = n; } else if(d) d.remove();
+  b.setAttribute("aria-label", n ? `Your activity, ${n} unread repl${n===1?"y":"ies"}` : "Your activity"); }
+function renderAct(){
+  const it = (ref, kind, a, b, q, unread) => `<button class="ai" data-act="${ref}" data-kind="${kind}">${unread?'<span class="ud" title="Unread"></span>':""}<div class="a">${a}</div><div class="b">${b}</div>${q?`<div class="q">${q}</div>`:""}</button>`;
+  const posts = THREADS.filter(t=>t.by.you).sort((a,b)=>hrs(a.age)-hrs(b.age));
+  const reps = actReplies();
+  const likes = [...state.liked].reverse().map(id=>byId[id]).filter(Boolean);
+  const sec = (h, n, body) => `<h4>${h} · ${n}</h4>${n?body:`<div class="none">Nothing yet.</div>`}`;
+  $("#actPanel").innerHTML = `<div class="ah">${ICON.person}Your activity<span class="sp"></span><button class="ib" data-actx title="Close" aria-label="Close Your activity"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="as">
+    ${sec("Your posts", posts.length, posts.map(t=>it("t:"+t.id, "post", esc(t.title), `#${t.id} · ${esc(t.cat)} · ${esc(t.age)} · ${t.com} repl${t.com===1?"y":"ies"}`)).join(""))}
+    ${sec("Replies to your comments", reps.length, reps.map(({t,r})=>it(`t:${t.id}:${r.cid}`, "reply", `${esc(r.by.name)}${r.by.staff?' <span class="staff">STAFF</span>':""} replied to your comment`, `in ${esc(t.title)} · #${t.id} · ${esc(r.age)}`, esc(firstSentence(plain(r.text))), r.isNew && !state.actRead.has(r.cid))).join(""))}
+    ${sec("Your likes", likes.length, likes.map(t=>it("t:"+t.id, "like", esc(t.title), `#${t.id} · ${esc(t.by.name)} · liked ${LIKE_AGE[t.id]||"just now"}`)).join(""))}
+    </div>`;
+  actBadge();
+}
+function setAct(open){
+  $("#actPanel").hidden = !open; $("#actDim").hidden = !open;
+  $("#actBtn").classList.toggle("on", open); $("#actBtn").setAttribute("aria-expanded", String(open));
+  if(open){ renderAct(); log("activity_open",{}); }
+}
+$("#actBtn").addEventListener("click", () => setAct($("#actPanel").hidden));
+$("#actDim").addEventListener("click", () => setAct(false));
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("#actPanel").hidden) setAct(false); });
+$("#actPanel").addEventListener("click", e => {
+  if(e.target.closest("[data-actx]")){ setAct(false); return; }
+  const a = e.target.closest("[data-act]"); if(!a) return;
+  const [, id, cid] = a.dataset.act.split(":"), kind = a.dataset.kind;
+  setAct(false);
+  openSource("t:"+id, null, "activity-"+kind);
+  if(cid){
+    state.actRead.add(cid); actBadge();
+    const el = $(`#pane .cmt[data-cid="${cid}"]`);
+    if(el) setTimeout(()=>{ el.scrollIntoView({block:"center",behavior:"smooth"}); el.classList.remove("actflash"); void el.offsetWidth; el.classList.add("actflash"); }, 80);
+    doneTask("activity");  // found a reply to their own comment
+  }
+});
+
 /* init */
-if(ASK_OFF) document.body.classList.add("ask-off");
+seedLikes(); actBadge();
+if(ASK_OFF){ document.body.classList.add("ask-off"); $("#app").classList.add("chat-off"); }  // chat-off also gives narrow screens the list/thread layout
 renderCats(); renderList(); emptyPane(); welcome(); updateCounts(); updateSend(); placeTasks();
 if(PANEL_CLOSED && !ASK_OFF) toggleChat();
 log("start",{flags:{study:STUDY, panelClosed:PANEL_CLOSED, askOff:ASK_OFF}, width:innerWidth});
