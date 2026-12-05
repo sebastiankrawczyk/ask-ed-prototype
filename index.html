@@ -524,6 +524,19 @@ button.likecol{cursor:pointer}
 .person{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:0 0 10px;background:#fcfaff}
 .person .pn{font-weight:700;font-size:12.5px}
 .person .pr{font-size:11px;color:#666}
+.lgrp{display:flex;gap:7px;align-items:baseline;margin:9px 0 4px;font-size:11.5px;color:#555;line-height:1.4}
+.lgrp .stag{flex:none}
+.lrow{margin-left:0}
+.arow{position:relative;display:block;width:100%;text-align:left;padding:6px 9px 6px 20px;border:1px solid var(--line);border-radius:6px;margin-bottom:5px;background:#fff;font-size:12px}
+.arow:hover{border-color:#c9b8e6;background:#fcfaff}
+.arow .a{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#444}
+.arow .a b{color:#222}
+.arow .a .m{margin-left:auto;font-size:10px;color:#999}
+.arow .b{font-size:11px;color:#888;margin-top:2px;line-height:1.4}
+.arow .q{font-size:11.5px;color:#555;margin-top:3px;line-height:1.4;border-left:2px solid #e3dcef;padding-left:7px}
+.arow .ud{position:absolute;left:7px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.arow.active{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple-soft)}
+.arow.visited .a b::before{content:"✓ ";color:#1f9d55}
 .prow{display:block;width:100%;text-align:left;padding:6px 9px;border:1px solid var(--line);border-radius:6px;margin-bottom:5px;background:#fff;font-size:12px}
 .prow:hover{border-color:#c9b8e6;background:#fcfaff}
 .prow .a{display:flex;gap:7px;align-items:center}
@@ -2137,7 +2150,10 @@ const ICON = {
   cluster:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.3l3.6 3.2M17.5 7.3l-3.6 3.2M6.5 16.7l3.6-3.2M17.5 16.7l-3.6-3.2"/></svg>`,
   clock:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
   doc:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>`,
-  person:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`
+  person:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`,
+  badge:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>`,
+  img:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>`,
+  reply:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8V4L3 11l7 7v-4c5 0 8.5 1.5 11 5-1-5-4-10-11-11z"/></svg>`
 };
 let toastT;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
@@ -2203,7 +2219,7 @@ const matchesQ = (t,q) => {
 const wroteIn = (t, name) => t.by.name===name || (t.comments||[]).some(c => [c, ...(c.kids||[])].some(k => k.by.name===name));
 function filteredThreads(){ const q = state.q.trim(); return THREADS.filter(t => (!state.cat || t.cat===state.cat) && (!state.author || wroteIn(t, state.author)) && matchesQ(t,q) && passFilter(t)); }
 const FILTERS = {staff:"Staff answered", none:"Unanswered", unread:"Unread"};
-const BRIDGE = {names:"John Smith's posts and replies", weekly:"the pinned weekly threads", materials:"3 student threads", scope:"the Quiz 4 page and Syllabus", cluster:"3 matching threads and the Syllabus", missed:"your updates since Friday", curve:"course pages (no official answer exists)", clarify:"after checking what you mean"};
+const BRIDGE = {labels:"the Quiz 4 threads, sorted by label", shotq:"the screenshot in #2852 and the Canvas page", activity:"the replies to your comments", names:"John Smith's posts and replies", weekly:"the pinned weekly threads", materials:"3 student threads", scope:"the Quiz 4 page and Syllabus", cluster:"3 matching threads and the Syllabus", missed:"your updates since Friday", curve:"course pages (no official answer exists)", clarify:"after checking what you mean"};
 function renderList(){
   const q = state.q.trim();
   const ts = filteredThreads();
@@ -2443,8 +2459,12 @@ function renderComposeDups(){
 const SUGG = [
   {k:"weekly",    icon:ICON.cal,  q:"Where is this week's discussion?",                       d:"Finds the current weekly threads"},
   // The study-material card is typed with typos on purpose: the answer shows how Ed corrected them. Chips use the clean wording (chip).
-  {k:"materials", icon:ICON.book, q:"Has anyone shared study matrial for Quizz 4?", chip:"Has anyone shared study material for Quiz 4?", d:"Ranks student threads with summaries (typos are fine)"},
-  {k:"names",     icon:ICON.person, q:"What has John Smith posted?",                          d:"Recognises people and lists their posts and replies"},
+  {k:"materials", icon:ICON.book, q:"Has anyone shared study matrial for Quizz 4?", chip:"Has anyone shared study material for Quiz 4?", d:"Fixes your typos, then finds shared study material"},
+  {k:"labels",    icon:ICON.badge, q:"Which Quiz 4 answers are confirmed by staff?",          d:"Sorts Quiz 4 threads by who checked them"},
+  {k:"names",     icon:ICON.person, q:"What has John Smith posted?",                          d:"Knows John Smith is the instructor and lists his posts"},
+  // shotq: attaches Rufus Smith's screenshot reply (#2852) as context, then runs the "shot" answer (see ask()).
+  {k:"shotq",     icon:ICON.img,  q:"Is the screenshot of the report prompt real?",          d:"Reads a classmate's screenshot and checks it against Canvas"},
+  {k:"activity",  icon:ICON.reply, q:"Has anyone replied to my comments?",                    d:"Finds replies to your comments, unread first"},
   // scope: kept for typed/bridged questions only; not offered on cards or chips any more.
   {k:"scope",     icon:ICON.doc,  q:"What's the scope of Quiz 4?",                             d:"Answers from the syllabus and quiz page"},
   {k:"cluster",   icon:ICON.cluster, q:"Has anyone asked if optional readings are on the quiz?", d:"Groups every thread asking the same thing"},
@@ -2510,6 +2530,10 @@ $("#chatScroll").addEventListener("click", e => {
   const tz = g("[data-tz]"); if(tz){ tz.closest(".tzline").innerHTML = tzHTML(tz.dataset.tz); return; }
   const s = g(".sugg, .follow button[data-k], .missed-card [data-k], .interp button[data-k]");
   if(s){ const sg = SUGG.find(x=>x.k===s.dataset.k); if(sg){ log("chip",{k:sg.k}); ask(s.classList.contains("sugg") ? sg.q : (sg.chip||sg.q), sg.k); } return; }
+  const ar = g("[data-actr]"); if(ar){  // a reply from Ed's activity answer: open its thread at that reply (same as the Your activity drawer)
+    $("#chatScroll").querySelectorAll(".active").forEach(x=>x.classList.remove("active")); ar.classList.add("active","visited");
+    const [, id, cid] = ar.dataset.actr.split(":"); state.srcAns = "activity"; openReply(+id, cid, "ed-activity"); state.srcAns = null; return; }
+  if(g("[data-openact]")){ log("activity_from_ed",{}); setAct(true); return; }
   const rq = g("[data-relq]"); if(rq){ const x = rq.nextElementSibling; x.hidden = !x.hidden; rq.setAttribute("aria-expanded", String(!x.hidden)); log("labels_help",{open:!x.hidden}); return; }
   const c = g("[data-open]");
   if(c){
@@ -2588,7 +2612,15 @@ const JOHN = [
 function johnReplyPid(id){ const k = Object.values(CMT).find(x=>x.t.id===id && x.c.by.name==="John Smith"); return k ? k.c.pid : ""; }
 const JOHN_IDS = [...new Set(JOHN.map(j=>j.id))];
 /* Screenshot thread (#2852, reply 2852-1 has the image) and its official sources (pass-2 task hooks). */
-const SHOT_ID = 2852, SHOT_OFFICIAL = ["d:teamreport", "t:2839"];
+const SHOT_ID = 2852, SHOT_OFFICIAL = ["d:teamreport", "t:2839"], SHOT_REPLY = "2852-1";
+/* Labels answer: Quiz 4 sources grouped by reliability label, most reliable first. */
+const LABEL_GROUPS = [
+ ["course", [{ref:"d:quiz4:q4a", title:"Quiz 4: Description & Readings", m:"Canvas · Nov 14"}]],
+ ["spost",  [{ref:"t:2801"}, {ref:"t:2783:opt1"}]],
+ ["ok",     [{ref:"t:2847:sg2"}, {ref:"t:2812:anki1"}]],
+ ["no",     [{ref:"t:2805:notion1"}, {ref:"t:2830:curve1"}]],
+ ["none",   [{ref:"t:2826"}]]
+];
 const SCRIPTS = {
  weekly: {
   steps:[["Read your question: you want <b>this week's</b> discussion threads", 220],
@@ -2630,7 +2662,7 @@ const SCRIPTS = {
    {ref:"t:2812:anki1",cat:"Lectures",title:byId[2812].title,score:.88,badge:"ok",sum:"A ~120-card Anki deck covering the Lessons 3.7–4.1 readings; each card cites its page. A TA spot-checked 30 cards.",meta:"Ben Smith · Nov 12 · "+byId[2812].com+" comments · 15 ♥"},
    {ref:"t:2805:notion1",cat:"Class Discussion",title:byId[2805].title,score:.64,badge:"no",sum:"Whole-course notes in Notion. Units 1–3 are finished; Unit 4 is in progress and may be out of date.",meta:"Carla Smith · Nov 11 · "+byId[2805].com+" comments"}
   ],
-  follow:["names","missed"]
+  follow:["labels","missed"]
  },
  scope: {
   steps:[["This is a <b>course rule</b> question, so I checked official course pages before student posts", 280],
@@ -2710,7 +2742,46 @@ const SCRIPTS = {
    {ref:"t:2836:pr1",cat:"Announcements",title:byId[2836].title,score:.95,badge:"spost",sum:"Anonymised sample peer-review comments, showing vague versus specific, actionable feedback.",meta:"John Smith · 3d · instructor"},
    {ref:"t:2801:jq4",cat:"Quiz",title:byId[2801].title,score:.9,badge:"staff",sum:"His reply: he'll announce when the Quiz 4 window opens; exact times are on the Quiz 4 page.",meta:"John Smith · 1d · reply"}
   ],
-  follow:["materials","missed"]
+  follow:["shotq","activity"]
+ },
+ /* Reliability labels front and centre: every Quiz 4 thread found, grouped by label (most reliable first), one line per label meaning. */
+ labels: {
+  steps:[["Read your question: you want <b>Quiz 4</b> answers that <b>course staff</b> have checked", 240],
+         ["Found the <b>Quiz 4 page</b> and <b>"+LABEL_GROUPS.reduce((n,g)=>n+g[1].filter(r=>r.ref[0]==="t").length,0)+" Quiz 4 threads</b> <span class=\"tech\">vector search</span>", 300],
+         ["Labelled each one by who wrote or endorsed it: Staff, Confirmed, Student or Unanswered <span class=\"tech\">post metadata</span>", 300]],
+  meta:"Checked 1 course page and "+LABEL_GROUPS.reduce((n,g)=>n+g[1].filter(r=>r.ref[0]==="t").length,0)+" threads · 3.9 s",
+  answer(){
+    return `<p><b>Two Quiz 4 threads are ${statusTag("ok")} by staff:</b> Anika Smith's study pack ${cite(1,"t:2847:sg2",byId[2847].title+" · #2847")} and Ben Smith's Anki deck ${cite(2,"t:2812:anki1",byId[2812].title+" · #2812")}. Below is every Quiz 4 source I found, grouped by its label, most reliable first.</p>
+     ${LABEL_GROUPS.map(([k,rows])=>{ const c=(STATUS[k]||STATUS.post)[0]; return `<div class="lgrp">${statusTag(k)}<span>${esc(REL_HELP[c].split(": ")[1].replace(/^./,x=>x.toUpperCase()))}</span></div>`
+       + rows.map(r=>{ const [kind,id]=r.ref.split(":"); const t = kind==="t" ? byId[+id] : null;
+         return `<button class="crow2 lrow" data-open="${r.ref}">${statusTag(k)}<span class="x">${esc(t?t.title:r.title)}</span><span class="m">${t?`#${t.id} · ${esc(t.age)}`:esc(r.m)}</span></button>`; }).join(""); }).join("")}
+     <p style="margin-top:8px">Labels come from who wrote or endorsed a post, so a ${statusTag("no")} thread may still be right, but nobody on staff has checked it.</p>
+     ${relHelpHTML()}`;
+  },
+  collapse:true,
+  sources:[
+   {ref:"t:2847:sg2",cat:"Quiz",title:byId[2847].title,score:.9,badge:"ok",sum:"Anika Smith's Quiz 4 study pack (summaries, 20 practice questions, glossary). A TA endorsed it.",meta:"Anika Smith · 16h · Confirmed by staff"},
+   {ref:"t:2812:anki1",cat:"Lectures",title:byId[2812].title,score:.87,badge:"ok",sum:"Ben Smith's ~120-card Anki deck for the Lessons 3.7–4.1 readings. A TA spot-checked 30 cards.",meta:"Ben Smith · Nov 12 · Confirmed by staff"},
+   {ref:"t:2801",cat:"Quiz",title:byId[2801].title,score:.84,badge:"spost",sum:"The staff-run Quiz 4 Megathread, where staff answer quiz questions.",meta:"Olivia Smith · 6d · staff thread"}
+  ],
+  follow:["materials","names"]
+ },
+ /* Your activity, asked in words: replies to the participant's comments (unread first), same read state as the Your activity drawer. */
+ activity: {
+  steps:[["Read your question: you want <b>replies to your own comments</b>", 220],
+         ["Found your comments", 260],  // counts filled in after the activity data is ready (see YOUR ACTIVITY)
+         ["Collected the replies to them, <b>unread first</b>", 260]],
+  meta:"",
+  answer(){
+    const reps = actReplies().map(x=>Object.assign({u: x.r.isNew && !state.actRead.has(x.r.cid)}, x)).sort((a,b)=>b.u-a.u);
+    const n = reps.filter(x=>x.u).length;
+    return `<p><b>Yes. ${reps.length} replies to your comments${n?`, ${n} you haven't read yet`:", and you've read them all"}.</b> ${n?"Unread ones come first. ":""}Click one to jump to it in its thread.</p>
+     ${reps.map(({t,r,u})=>`<button class="arow" data-actr="t:${t.id}:${r.cid}">${u?'<span class="ud" title="Unread"></span>':""}<div class="a"><b>${esc(r.by.name)}</b>${r.by.staff?'<span class="staff">STAFF</span>':""}<span>replied to your comment</span><span class="m">${esc(r.age)}</span></div><div class="b">${statusTag(relOfComment(r))} in ${esc(t.title)} · #${t.id}</div><div class="q">“${esc(firstSentence(plain(r.text)))}”</div></button>`).join("")}
+     <div class="cl-act"><button data-openact>Open Your activity</button></div>
+     <p style="color:#888;font-size:11.5px">Your activity (the person icon at the top) also lists your own posts and likes.</p>`;
+  },
+  sources:[],
+  follow:["names","shotq"]
  },
  shot: {
   steps:[["Read the reply by <b>Rufus Smith</b> in #2852 and the image attached to it", 240],
@@ -2731,7 +2802,7 @@ const SCRIPTS = {
    {ref:"t:2839:jr1",cat:"Announcements",title:byId[2839].title,score:.92,badge:"spost",sum:"The instructor's announcement repeats the Canvas rules: 12 pages, due Sunday, December 13.",meta:"John Smith · 2d · instructor"},
    {ref:"t:2852:c2852-1",cat:"Team Project",title:byId[2852].title,score:.88,badge:"no",sum:"The reply you attached: a screenshot saying 20 pages including appendices, due Thursday, December 10. No staff reply in the thread.",meta:"Rufus Smith · 2h · reply you attached"}
   ],
-  follow:["names","materials"]
+  follow:["activity","labels"]
  },
  /* Generic "Ask Ed about this" answer for any post or reply: short summary + its reliability label + staff replies in the same thread. */
  ctx: { build(x){
@@ -2749,7 +2820,7 @@ const SCRIPTS = {
       <p>${o ? `${o.by.staff?"Staff also replied":"A staff-endorsed reply"} in this thread (${esc(o.by.name)}): “${esc(firstSentence(plain(o.text)))}” ${cite(2, `t:${t.id}:${o.pid}`, t.title+" · #"+t.id)}` : c==="stf" ? "" : `No staff member has replied in #${t.id} yet.`}</p>
       ${relHelpHTML()}`; },
     sources:srcs,
-    follow:["materials","names"] };
+    follow:["labels","shotq"] };
  } },
  missed: {
   steps:[["Your last visit was <b>Fri, Nov 20, 6:00 pm</b>", 200],
@@ -2869,6 +2940,9 @@ function route0(text){
   const t = normQ(text);
   const qn = t.match(/\bquiz (\d)\b/); if(qn && qn[1]!=="4") return null;
   if(/curve|curved|curving|scaled|scaling/.test(t)) return "curve";
+  if(/scre+n ?shot|prompt (is )?(real|fake)|fake prompt/.test(t)) return "shotq";
+  if(/\bmy (comments?|replies|activity|posts)\b|repl(y|ied|ies) to (me|my)\b|replied to me/.test(t)) return "activity";
+  if(/confirm|endorse|verified|reliab|\blabels?\b|checked by staff/.test(t)) return "labels";
   if(/\bjohn\b|jhon|instructor|professor|\bprof\b|posted by|posts by|who posted/.test(t)) return "names";
   if(/miss|catch ?up|since (my )?last|what('?s| is) new|digest|updates/.test(t)) return "missed";
   if(/optional|extra reading|already asked|duplicate|same question|similar|related questions?|cluster/.test(t)) return "cluster";
@@ -2879,7 +2953,7 @@ function route0(text){
   if(/scope|cover|quiz 4/.test(t)) return "scope";
   return null;
 }
-const NEIGH = {materials:["names","missed"], missed:["materials"], names:["materials"]};
+const NEIGH = {materials:["labels","names"], missed:["materials"], names:["materials"], labels:["materials"], shotq:["labels"], activity:["names"]};
 
 // Slows the "Searching…" steps so participants can read them (1 = original speed). "Show answer now" skips the wait.
 const STEP_PACE = 3.9;
@@ -2908,6 +2982,8 @@ async function ask(text, key, ctx){
   const typed = !key;
   state.busy = true; state.fast = false; updateSend();
   key = key || route(text);
+  const askedKey = key;
+  if(key==="shotq"){ ctx = ctxOf(SHOT_REPLY); key = "shot"; state.ctx = null; renderCtx(); showShotReply(); }  // the screenshot question attaches Rufus Smith's reply as context
   state.lastKey = key; if(key) state.asked.add(key);
   log("ask",{q:text, routed:key||"none", typed, ctx:ctx?ctx.ref:null});
   const sc = $("#chatScroll");
@@ -2923,7 +2999,7 @@ async function ask(text, key, ctx){
 
   if(key==="clarify"){
     await wait(500); if(gen!==state.gen) return;
-    m.insertAdjacentHTML("beforeend", `<div class="ans fade"><p>“${esc(text)}” could mean a few things. Which one do you want?</p></div><div class="follow">${chipsHTML(["materials","names","missed"])}</div>`);
+    m.insertAdjacentHTML("beforeend", `<div class="ans fade"><p>“${esc(text)}” could mean a few things. Which one do you want?</p></div><div class="follow">${chipsHTML(["materials","labels","names"])}</div>`);
     finish(); return;
   }
   if(!key){
@@ -2934,7 +3010,7 @@ async function ask(text, key, ctx){
         ? `<p>I can't answer this reliably, and I won't guess. <b>These threads look closest:</b></p>${hits.map(({t})=>{ const r=itemStatus(t); return `<button class="crow2" data-open="t:${t.id}">${statusTag(r.k)}<span class="x">${esc(t.title)}</span><span class="m">${esc(t.cat)} · ${esc(t.age)}</span></button>`; }).join("")}`
         : `<p><b>No staff-confirmed answer found</b>, and no thread looks close enough. I won't guess.</p>`}
       <div class="cl-act"><button data-act="draft" data-q="${esc(text)}">Draft a new question</button></div></div>
-      ${STUDY ? `<div class="hints">Tip: name the quiz, assignment or topic you mean.</div>` : `<div class="follow">${chipsHTML(["materials","names","missed"])}</div>`}`);
+      ${STUDY ? `<div class="hints">Tip: name the quiz, assignment or topic you mean.</div>` : `<div class="follow">${chipsHTML(["materials","shotq","activity"])}</div>`}`);
     finish(); return;
   }
   let S = SCRIPTS[key]; if(S.build) S = S.build(ctx);
@@ -2956,9 +3032,9 @@ async function ask(text, key, ctx){
   steps.classList.remove("open");
   steps.querySelector(".steps-t").innerHTML = `<span style="color:var(--green)">${ICON.check}</span><span>${S.meta}</span><span class="sp"></span>${ICON.chev}`;
 
-  const sg = SUGG.find(x=>x.k===key);
+  const sg = SUGG.find(x=>x.k===askedKey);
   const interp = tf.fixes.length ? `<div class="interp typo">Showing results for: <b>${tf.html}</b><span class="was">You typed ${tf.fixes.map(([a])=>`“<s>${esc(a)}</s>”`).join(" and ")}. Ed corrected ${tf.fixes.length>1?"them":"it"} before searching.</span></div>`
-    : typed && sg ? `<div class="interp">Showing answer for: <b>${esc(sg.chip||sg.q)}</b>${(NEIGH[key]||[]).length?` · Did you mean ${chipsHTML(NEIGH[key])}`:""}</div>` : "";
+    : typed && sg ? `<div class="interp">Showing answer for: <b>${esc(sg.chip||sg.q)}</b>${(NEIGH[askedKey]||[]).length?` · Did you mean ${chipsHTML(NEIGH[askedKey])}`:""}</div>` : "";
   const ans = document.createElement("div"); ans.className = "ans fade"; ans.innerHTML = interp + S.answer();
   m.appendChild(ans);
   const cards = S.sources.map((s,i)=>srcCard(i+1,s)).join("");
@@ -3091,6 +3167,12 @@ function ctxOf(ref){
   const x = CMT[ref]; if(!x) return null; const c = x.c;
   return {ref, t:x.t, kind:"Reply", name:c.by.name, text:c.text, rel:relOfComment(c), pid:c.pid, age:c.age, shot:c.shot||null};
 }
+/* The screenshot question (card/chip/search) also shows Rufus Smith's reply in #2852 in the middle pane when there is room beside the chat. */
+function showShotReply(){
+  if(window.innerWidth <= 760 || $("#app").classList.contains("chat-off")) return;
+  state.openVia = "shot-question"; revealInList(SHOT_ID); openThread(SHOT_ID, null, {back: state.paneRef && !state.paneRef.startsWith("t:"+SHOT_ID) && state.paneRef!=="compose" ? state.paneRef : null}); state.openVia = null;
+  flashReply(SHOT_REPLY); log("open",{ref:"t:"+SHOT_ID+":"+SHOT_REPLY, via:"shot-question"});
+}
 function ctxLabel(x){ return `📎 ${x.kind} by ${esc(x.name)} · #${x.t.id}`; }
 function ctxQs(x){ return x.shot ? ["Is this assignment prompt real?", "What does the screenshot say?"] : [`Summarise this ${x.kind.toLowerCase()}. Can I trust it?`]; }
 function renderCtx(){
@@ -3164,7 +3246,8 @@ function checkTasks(kind, id){
   if(kind==="t" && (id===2847 || id===2812)) doneTask("materials");
   // instructor: one of John Smith's threads opened (a) after Ask Ed's names answer was shown, or (plain Ed) (b) from a list search for his name
   // or (c) from the list filtered to his posts (clicking his name in a thread). Opening his threads for other tasks doesn't count.
-  if(kind==="t" && JOHN_IDS.includes(id) && (state.namesShown || johnSearch)) doneTask("instructor");
+  // links in the labels / activity answers belong to other tasks, so they never tick "instructor"
+  if(kind==="t" && JOHN_IDS.includes(id) && (state.namesShown || johnSearch) && !["labels","activity"].includes(state.srcAns)) doneTask("instructor");
   // screenshot: the official source (Final Report page or John's announcement #2839) opened after the screenshot thread #2852 (or Ed's screenshot answer) was seen;
   // opening #2839 from the names answer, the missed summary or a John Smith search doesn't count (that's the instructor / missed task)
   // links inside an Ask Ed answer only count from the screenshot / attached-context answers (not the names answer, the digest or other answers)
@@ -3245,7 +3328,8 @@ function actReplies(){
 const actUnread = () => actReplies().filter(x=>x.r.isNew && !state.actRead.has(x.r.cid)).length;
 function actBadge(){ const b = $("#actBtn"); if(!b) return; const n = actUnread(); let d = b.querySelector(".bd");
   if(n){ if(!d){ b.insertAdjacentHTML("beforeend",'<span class="bd"></span>'); d = b.querySelector(".bd"); } d.textContent = n; } else if(d) d.remove();
-  b.setAttribute("aria-label", n ? `Your activity, ${n} unread repl${n===1?"y":"ies"}` : "Your activity"); }
+  b.setAttribute("aria-label", n ? `Your activity, ${n} unread repl${n===1?"y":"ies"}` : "Your activity");
+  document.querySelectorAll("#chatScroll [data-actr] .ud").forEach(d=>{ if(state.actRead.has(d.closest("[data-actr]").dataset.actr.split(":")[2])) d.remove(); }); }
 function renderAct(){
   const it = (ref, kind, a, b, q, unread) => `<button class="ai" data-act="${ref}" data-kind="${kind}">${unread?'<span class="ud" title="Unread"></span>':""}<div class="a">${a}</div><div class="b">${b}</div>${q?`<div class="q">${q}</div>`:""}</button>`;
   const posts = THREADS.filter(t=>t.by.you).sort((a,b)=>hrs(a.age)-hrs(b.age));
@@ -3273,14 +3357,19 @@ $("#actPanel").addEventListener("click", e => {
   const a = e.target.closest("[data-act]"); if(!a) return;
   const [, id, cid] = a.dataset.act.split(":"), kind = a.dataset.kind;
   setAct(false);
-  openSource("t:"+id, null, "activity-"+kind);
-  if(cid){
-    state.actRead.add(cid); actBadge();
-    const el = $(`#pane .cmt[data-cid="${cid}"]`);
-    if(el) setTimeout(()=>{ el.scrollIntoView({block:"center",behavior:"smooth"}); el.classList.remove("actflash"); void el.offsetWidth; el.classList.add("actflash"); }, 80);
-    doneTask("activity");  // found a reply to their own comment
-  }
+  if(cid) openReply(+id, cid, "activity-"+kind); else openSource("t:"+id, null, "activity-"+kind);
 });
+/* Open a thread scrolled to one reply (flashes it). Used by the Your activity drawer and Ed's activity answer; finding a reply to your own comment ticks "activity". */
+function flashReply(cid){ const el = $(`#pane .cmt[data-cid="${cid}"]`);
+  if(el) setTimeout(()=>{ el.scrollIntoView({block:"center",behavior:"smooth"}); el.classList.remove("actflash"); void el.offsetWidth; el.classList.add("actflash"); }, 80); }
+function openReply(id, cid, via){
+  openSource("t:"+id, null, via);
+  state.actRead.add(cid); actBadge(); flashReply(cid);
+  if(CMT[cid] && actReplies().some(x=>x.r.cid===cid)) doneTask("activity");
+}
+
+SCRIPTS.activity.steps[1][0] = `Found your comments in <b>${new Set(actReplies().map(x=>x.t.id)).size} threads</b>`;
+SCRIPTS.activity.meta = `Found ${actReplies().length} replies to your comments · 2.4 s`;
 
 /* init */
 seedLikes(); actBadge();
