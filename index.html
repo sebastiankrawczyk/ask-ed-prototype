@@ -2459,7 +2459,7 @@ function renderComposeDups(){
 const SUGG = [
   {k:"weekly",    icon:ICON.cal,  q:"Where is this week's discussion?",                       d:"Finds the current weekly threads"},
   // The study-material card is typed with typos on purpose: the answer shows how Ed corrected them. Chips use the clean wording (chip).
-  {k:"materials", icon:ICON.book, q:"Has anyone shared study matrial for Quizz 4?", chip:"Has anyone shared study material for Quiz 4?", d:"Fixes your typos, then finds shared study material"},
+  {k:"materials", icon:ICON.book, q:"hav sb sared stud matrial for quizzzzz 4 or smth like this??", chip:"Has anyone shared study material for Quiz 4?", d:"Fixes your typos, then finds shared study material"},
   {k:"labels",    icon:ICON.badge, q:"Which Quiz 4 answers are confirmed by staff?",          d:"Sorts Quiz 4 threads by who checked them"},
   {k:"names",     icon:ICON.person, q:"What has John Smith posted?",                          d:"Knows John Smith is the instructor and lists his posts"},
   // shotq: attaches Rufus Smith's screenshot reply (#2852) as context, then runs the "shot" answer (see ask()).
@@ -2974,7 +2974,7 @@ function cancelRun(byStop){
 }
 function chipsHTML(keys){ return keys.map(k=>{ const s=SUGG.find(x=>x.k===k); return `<button data-k="${k}">${esc(s.chip||s.q)}</button>`; }).join(""); }
 /* Typo forgiveness: known misspellings are corrected and shown ("Showing results for: …"). */
-const TYPOS = {matrial:"material", materail:"material", meterial:"material", quizz:"Quiz", qiuz:"Quiz", quzi:"Quiz", studdy:"study", jhon:"John", smtih:"Smith", asignment:"assignment", screnshot:"screenshot"};
+const TYPOS = {hav:"has", sb:"somebody", sared:"shared", stud:"study", quizzzzz:"Quiz", smth:"something", matrial:"material", materail:"material", meterial:"material", quizz:"Quiz", qiuz:"Quiz", quzi:"Quiz", studdy:"study", jhon:"John", smtih:"Smith", asignment:"assignment", screnshot:"screenshot"};
 function typoFix(text){ const fixes = []; const html = esc(text).replace(/[A-Za-z]+/g, w => { const f = TYPOS[w.toLowerCase()]; if(!f) return w; fixes.push([w,f]); return `<mark class="fixw">${f}</mark>`; }); return {html, fixes}; }
 async function ask(text, key, ctx){
   if(!text) return;
@@ -3033,7 +3033,7 @@ async function ask(text, key, ctx){
   steps.querySelector(".steps-t").innerHTML = `<span style="color:var(--green)">${ICON.check}</span><span>${S.meta}</span><span class="sp"></span>${ICON.chev}`;
 
   const sg = SUGG.find(x=>x.k===askedKey);
-  const interp = tf.fixes.length ? `<div class="interp typo">Showing results for: <b>${tf.html}</b><span class="was">You typed ${tf.fixes.map(([a])=>`“<s>${esc(a)}</s>”`).join(" and ")}. Ed corrected ${tf.fixes.length>1?"them":"it"} before searching.</span></div>`
+  const interp = tf.fixes.length ? `<div class="interp typo">Showing results for: <b>${tf.html}</b><span class="was">${(l=>l.length>1?"You typed "+l.slice(0,-1).join(", ")+" and "+l[l.length-1]:"You typed "+l[0])(tf.fixes.map(([a])=>`“<s>${esc(a)}</s>”`))}. Ed corrected ${tf.fixes.length>1?"them":"it"} before searching.</span></div>`
     : typed && sg ? `<div class="interp">Showing answer for: <b>${esc(sg.chip||sg.q)}</b>${(NEIGH[askedKey]||[]).length?` · Did you mean ${chipsHTML(NEIGH[askedKey])}`:""}</div>` : "";
   const ans = document.createElement("div"); ans.className = "ans fade"; ans.innerHTML = interp + S.answer();
   m.appendChild(ans);
