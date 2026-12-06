@@ -3249,11 +3249,13 @@ function checkTasks(kind, id){
   // or (c) from the list filtered to his posts (clicking his name in a thread). Opening his threads for other tasks doesn't count.
   // links in the labels / activity answers belong to other tasks, so they never tick "instructor"
   if(kind==="t" && JOHN_IDS.includes(id) && (state.srcAns==="names" || johnSearch)) doneTask("instructor");
+  // plain Ed: any 2 of his posts opened (the Quiz 4 Megathread #2801 is the materials hub, so it doesn't count)
+  if(JOHN_IDS.filter(x=>x!==2801 && S.has(x)).length>=2) doneTask("instructor");
   // screenshot: the official source (Final Report page or John's announcement #2839) opened after the screenshot thread #2852 (or Ed's screenshot answer) was seen;
   // opening #2839 from the names answer, the missed summary or a John Smith search doesn't count (that's the instructor / missed task)
   // links inside an Ask Ed answer only count from the screenshot / attached-context answers (not the names answer, the digest or other answers)
-  const fromOtherAnswer = state.srcAns!=null && !["shot","ctx","fallback"].includes(state.srcAns);
-  const offOk = SHOT_OFFICIAL.includes(kind+":"+id) && !fromOtherAnswer && !["names-row","digest","home-missed"].includes(via) && !johnSearch;
+  const fromOtherAnswer = state.srcAns!=null && !["shot","ctx","fallback","missed"].includes(state.srcAns);
+  const offOk = SHOT_OFFICIAL.includes(kind+":"+id) && !fromOtherAnswer && via!=="names-row" && !johnSearch;
   if(offOk && (state.shotShown || state.shotThreadSeen)) doneTask("screenshot");
   // either order counts: official source checked first, then the screenshot thread #2852
   if(offOk) state.offSeen = true;
