@@ -2163,7 +2163,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const state = { cat:null, q:"", showMore:false, open:null, read:new Set(), seen:new Set(), seenDocs:new Set(), asked:new Set(), busy:false, tasks:new Set(), view:"home", history:[], cur:null, gen:0,
   filter:null, ret:null, retDraft:null, paneRef:null, star:new Set(), watch:new Set(), liked:new Set(), linked:false, notified:false, daily:false,
   marked:[], draft:null, fast:false, nudged:false, pseq:null, lastKey:null, dupIdx:-1, pid:"",
-  ctx:null, namesShown:false, shotShown:false, shotThreadSeen:false, openVia:null, actRead:new Set(), author:null, srcAns:null, viaMissed:false };
+  ctx:null, namesShown:false, shotShown:false, shotThreadSeen:false, offSeen:false, openVia:null, actRead:new Set(), author:null, srcAns:null, viaMissed:false };
 /* URL flags for evaluation sessions: ?study=1 study-session mode (suggestions stay visible; only the no-match fallback shows a tip instead of chips), ?panel=closed starts collapsed, ?ask=off = plain-Ed baseline */
 const FLAGS = new URLSearchParams(location.search);
 const STUDY = FLAGS.get("study")==="1", PANEL_CLOSED = FLAGS.get("panel")==="closed", ASK_OFF = FLAGS.get("ask")==="off";
@@ -2381,6 +2381,7 @@ function filterByAuthor(name){
   if(window.innerWidth <= 760){ state.open = null; emptyPane(); if(!$("#app").classList.contains("chat-off")) toggleChat(); }
   renderList(); $("#listScroll").scrollTop = 0;
   log("author_filter",{name});
+  if(name==="John Smith") doneTask("instructor");  // his posts are now listed: that is the goal
 }
 /* Cited passages stay highlighted until another source opens or the × is clicked. */
 function highlight(pid){
@@ -3247,12 +3248,16 @@ function checkTasks(kind, id){
   // instructor: one of John Smith's threads opened (a) after Ask Ed's names answer was shown, or (plain Ed) (b) from a list search for his name
   // or (c) from the list filtered to his posts (clicking his name in a thread). Opening his threads for other tasks doesn't count.
   // links in the labels / activity answers belong to other tasks, so they never tick "instructor"
-  if(kind==="t" && JOHN_IDS.includes(id) && (state.namesShown || johnSearch) && !["labels","activity"].includes(state.srcAns)) doneTask("instructor");
+  if(kind==="t" && JOHN_IDS.includes(id) && (state.srcAns==="names" || johnSearch)) doneTask("instructor");
   // screenshot: the official source (Final Report page or John's announcement #2839) opened after the screenshot thread #2852 (or Ed's screenshot answer) was seen;
   // opening #2839 from the names answer, the missed summary or a John Smith search doesn't count (that's the instructor / missed task)
   // links inside an Ask Ed answer only count from the screenshot / attached-context answers (not the names answer, the digest or other answers)
   const fromOtherAnswer = state.srcAns!=null && !["shot","ctx"].includes(state.srcAns);
-  if(SHOT_OFFICIAL.includes(kind+":"+id) && (state.shotShown || state.shotThreadSeen) && !fromOtherAnswer && !["names-row","digest","home-missed"].includes(via) && !johnSearch) doneTask("screenshot");
+  const offOk = SHOT_OFFICIAL.includes(kind+":"+id) && !fromOtherAnswer && !["names-row","digest","home-missed"].includes(via) && !johnSearch;
+  if(offOk && (state.shotShown || state.shotThreadSeen)) doneTask("screenshot");
+  // either order counts: official source checked first, then the screenshot thread #2852
+  if(offOk) state.offSeen = true;
+  if(kind==="t" && id===2852 && state.offSeen) doneTask("screenshot");
   // what you missed: seeing the summary (Ask Ed) ticks it; without Ask Ed, opening any 2 threads that came in since Fri 6:00 pm (AWAY_IDS: other tasks' threads excluded)
   if(AWAY_IDS.filter(x=>S.has(x)).length>=2) doneTask("missed");
 }
@@ -3280,7 +3285,7 @@ $("#reset").addEventListener("click", () => {
   cancelRun();
   Object.assign(state, {cat:null, q:"", showMore:false, open:null, filter:null, ret:null, retDraft:null, paneRef:null, linked:false, notified:false, daily:false,
     marked:[], draft:null, nudged:false, pseq:null, lastKey:null, pid:"", history:[], view:"home", cur:null,
-    ctx:null, namesShown:false, shotShown:false, shotThreadSeen:false, openVia:null, fast:false, author:null, srcAns:null, viaMissed:false, dupIdx:-1});
+    ctx:null, namesShown:false, shotShown:false, shotThreadSeen:false, offSeen:false, openVia:null, fast:false, author:null, srcAns:null, viaMissed:false, dupIdx:-1});
   $("#fmenu").hidden = true;
   renderCtx();
   [state.read, state.seen, state.seenDocs, state.asked, state.star, state.watch, state.liked, state.actRead].forEach(x=>x.clear());
