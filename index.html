@@ -3055,9 +3055,11 @@ async function ask(text, key, ctx){
   setTimeout(()=>{ const pv = m.previousElementSibling; if(m.isConnected && pv) pv.scrollIntoView({block:"start",behavior:"smooth"}); }, 60);
   if(S.after) S.after();
   if(key==="missed") doneTask("missed");
-  // the names / screenshot answers unlock the Ask Ed routes of the "instructor" / "screenshot" tasks (ticked in checkTasks when a source opens)
-  if(key==="names") state.namesShown = true;
-  if(key==="shot") state.shotShown = true;
+  // relaxed: seeing the matching Ask Ed answer is enough to tick its task (opening a source also still ticks, see checkTasks)
+  if(key==="names"){ state.namesShown = true; doneTask("instructor"); }
+  if(key==="shot"){ state.shotShown = true; doneTask("screenshot"); }
+  if(key==="materials") doneTask("materials");
+  if(key==="activity") doneTask("activity");
   state.busy = false; updateSend();
 }
 
@@ -3245,12 +3247,11 @@ function checkTasks(kind, id){
   const S = state.seen, via = state.openVia || "", johnSearch = via==="list" && (/john/i.test(state.q) || state.author==="John Smith");
   // materials: a staff-approved study source (#2847 study pack or #2812 Anki deck, both labelled Confirmed) opened by any route
   if(kind==="t" && (id===2847 || id===2812)) doneTask("materials");
-  // instructor: one of John Smith's threads opened (a) after Ask Ed's names answer was shown, or (plain Ed) (b) from a list search for his name
-  // or (c) from the list filtered to his posts (clicking his name in a thread). Opening his threads for other tasks doesn't count.
-  // links in the labels / activity answers belong to other tasks, so they never tick "instructor"
+  // instructor (relaxed): Ask Ed's names answer (see ask()), clicking his name (filterByAuthor), any of his threads opened from his names answer
+  // or a "john" search / his author filter, or one of his posts opened from the thread list. From the list, #2801 (Quiz 4 Megathread) and
+  // #2839 (the official report post) don't count, because participants open those for the materials / screenshot tasks.
   if(kind==="t" && JOHN_IDS.includes(id) && (state.srcAns==="names" || johnSearch)) doneTask("instructor");
-  // plain Ed: any 2 of his posts opened (the Quiz 4 Megathread #2801 is the materials hub, so it doesn't count)
-  if(JOHN_IDS.filter(x=>x!==2801 && S.has(x)).length>=2) doneTask("instructor");
+  if(kind==="t" && JOHN_IDS.includes(id) && id!==2801 && id!==2839 && via==="list") doneTask("instructor");
   // screenshot: the official source (Final Report page or John's announcement #2839) opened after the screenshot thread #2852 (or Ed's screenshot answer) was seen;
   // opening #2839 from the names answer, the missed summary or a John Smith search doesn't count (that's the instructor / missed task)
   // links inside an Ask Ed answer only count from the screenshot / attached-context answers (not the names answer, the digest or other answers)
@@ -3356,7 +3357,7 @@ function renderAct(){
 function setAct(open){
   $("#actPanel").hidden = !open; $("#actDim").hidden = !open;
   $("#actBtn").classList.toggle("on", open); $("#actBtn").setAttribute("aria-expanded", String(open));
-  if(open){ renderAct(); log("activity_open",{}); }
+  if(open){ renderAct(); log("activity_open",{}); doneTask("activity"); }  // relaxed: the panel lists the replies to your comments
 }
 $("#actBtn").addEventListener("click", () => setAct($("#actPanel").hidden));
 $("#actDim").addEventListener("click", () => setAct(false));
