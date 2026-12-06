@@ -3252,7 +3252,7 @@ function checkTasks(kind, id){
   // screenshot: the official source (Final Report page or John's announcement #2839) opened after the screenshot thread #2852 (or Ed's screenshot answer) was seen;
   // opening #2839 from the names answer, the missed summary or a John Smith search doesn't count (that's the instructor / missed task)
   // links inside an Ask Ed answer only count from the screenshot / attached-context answers (not the names answer, the digest or other answers)
-  const fromOtherAnswer = state.srcAns!=null && !["shot","ctx"].includes(state.srcAns);
+  const fromOtherAnswer = state.srcAns!=null && !["shot","ctx","fallback"].includes(state.srcAns);
   const offOk = SHOT_OFFICIAL.includes(kind+":"+id) && !fromOtherAnswer && !["names-row","digest","home-missed"].includes(via) && !johnSearch;
   if(offOk && (state.shotShown || state.shotThreadSeen)) doneTask("screenshot");
   // either order counts: official source checked first, then the screenshot thread #2852
@@ -3260,6 +3260,8 @@ function checkTasks(kind, id){
   if(kind==="t" && id===2852 && state.offSeen) doneTask("screenshot");
   // what you missed: seeing the summary (Ask Ed) ticks it; without Ask Ed, opening any 2 threads that came in since Fri 6:00 pm (AWAY_IDS: other tasks' threads excluded)
   if(AWAY_IDS.filter(x=>S.has(x)).length>=2) doneTask("missed");
+  // an item opened straight from the home "What you missed" card also counts (the card is the summary preview)
+  if(via==="home-missed") doneTask("missed");
 }
 /* The task list lives in the sidebar; when the sidebar is hidden (narrow windows) it floats bottom-left, and at <=760px it docks as a strip above the footer. */
 function placeTasks(){
