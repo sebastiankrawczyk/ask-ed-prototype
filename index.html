@@ -3187,8 +3187,12 @@ function renderCtx(){
 }
 function attachCtx(ref){
   if(ASK_OFF) return; const x = ctxOf(ref); if(!x) return;
-  state.ctx = x; log("ctx_attach",{ref, thread:x.t.id, shot:!!x.shot});
-  openChat(); renderCtx();
+  log("ctx_attach",{ref, thread:x.t.id, shot:!!x.shot});
+  openChat();
+  const qs = ctxQs(x);
+  // only one question to offer: ask it straight away; with a choice (screenshot reply) show the chip and let the user pick
+  if(qs.length===1){ state.ctx = null; renderCtx(); log("chip",{k:"ctx"}); ask(qs[0], "ctx", x); return; }
+  state.ctx = x; renderCtx();
   const b = $("#ctx"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
 }
 $("#ctx").addEventListener("click", e => {
